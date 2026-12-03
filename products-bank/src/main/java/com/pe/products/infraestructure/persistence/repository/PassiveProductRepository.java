@@ -1,0 +1,23 @@
+package com.pe.products.infraestructure.persistence.repository;
+
+import java.math.BigDecimal;
+
+import org.springframework.data.mongodb.repository.Query;
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
+import org.springframework.data.mongodb.repository.Update;
+
+import com.pe.products.infraestructure.persistence.document.PassiveProductDocument;
+
+import reactor.core.publisher.Mono;
+
+public interface PassiveProductRepository extends ReactiveMongoRepository<PassiveProductDocument, String> {
+	
+	Mono<PassiveProductDocument> findByAccountNumber(String accountNumber);
+	
+	Mono<Long> countByNumberDocumentClientAndAccountType(String numberDocumentClient, String accountType);
+
+	@Query("{ 'accountNumber': ?0 }")
+	@Update("{ '$set': { 'balance': ?1 } }")
+	Mono<Long> updateBalanceByAccountNumber(String accountNumber, BigDecimal balance);
+
+}

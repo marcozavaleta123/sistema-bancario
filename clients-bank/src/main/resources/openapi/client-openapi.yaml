@@ -1,0 +1,167 @@
+
+openapi: 3.0.3
+
+info:
+  title: Clients API
+  description: API para administrar clientes
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+
+tags:
+  - name: Clients
+    description: Operaciones de clientes
+
+paths:
+  /clients:
+    get:
+      tags:
+        - Clients
+      summary: Obtener todos los clientes
+      operationId: getClients
+      responses:
+        '200':
+          description: Lista de clientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClientResponse'
+
+    post:
+      tags:
+        - Clients
+      summary: Registrar un cliente
+      operationId: createClient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientRequest'
+      responses:
+        '201':
+          description: Cliente creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+  /clients/{numberDocument}:
+    get:
+      tags:
+        - Clients
+      summary: Obtener cliente por Número de Documento
+      operationId: getClientByNumberDocument
+      parameters:
+        - name: numberDocument
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Cliente encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientResponse'
+        '404':
+          description: Cliente no encontrado
+
+    put:
+      tags:
+        - Clients
+      summary: Actualizar cliente
+      operationId: updateClient
+      parameters:
+        - name: numberDocument
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientRequest'
+      responses:
+        '200':
+          description: Cliente actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientResponse'
+
+    delete:
+      tags:
+        - Clients
+      summary: Eliminar cliente
+      operationId: deleteClient
+      parameters:
+        - name: numberDocument
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Cliente eliminado
+
+components:
+  schemas:
+    ClientResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        typeClient:
+          type: string
+          description: |
+            Tipo de cliente:
+            - P: Personal
+            - E: Empresarial
+        numberDocument:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+
+    ClientRequest:
+      type: object
+      required:
+        - numberDocument
+        - typeClient
+        - name
+        - email
+        - phone
+      properties:
+        typeClient:
+          type: string
+          description: |
+            Tipo de cliente:
+            - P: Personal
+            - E: Empresarial
+        numberDocument:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: El cliente ha sido creado correctamente

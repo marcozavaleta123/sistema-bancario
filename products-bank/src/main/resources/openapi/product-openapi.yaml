@@ -1,0 +1,174 @@
+
+openapi: 3.0.3
+
+info:
+  title: Products API
+  description: API para administrar productos bancarios
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+
+tags:
+  - name: Passive Products
+    description: Operaciones de productos bancarios pasivos
+
+paths:
+  /passive-products:
+    post:
+      tags:
+        - Passive Products
+      summary: Registrar un producto bancario pasivo
+      operationId: createPassiveProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PassiveProductRequest'
+      responses:
+        '201':
+          description: Producto pasivo creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+  /passive-products/movements:
+    post:
+      tags:
+        - Passive Products
+      summary: Registrar un movimiento para un producto bancario pasivo
+      operationId: createPassiveMovement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MovementPassiveProductRequest'
+      responses:
+        '201':
+          description: Movimiento bancario exitoso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+    get:
+      tags:
+        - Passive Products
+      summary: Listar movimientos bancarios x cuenta bancaria y rango de fechas
+      operationId: getMovementsByAccountNumber
+      parameters:
+        - name: accountNumber
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: startDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+        - name: endDate
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Lista de movimientos bancarios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovementPassiveProductResponseList'
+
+components:
+  schemas:
+    ClientResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        typeClient:
+          type: string
+          description: |
+            Tipo de cliente:
+            - P: Personal
+            - E: Empresarial
+        numberDocument:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+
+    PassiveProductRequest:
+      type: object
+      required:
+        - accountType
+        - accountNumber
+        - numberDocumentClient
+        - maintenanceFee
+        - maximumMonthlyMovements
+      properties:
+        accountType:
+          type: string
+          description: |
+            Tipo de cuenta:
+            - A: Ahorro
+            - C: Cuenta Corriente
+            - P: Plazo Fijo
+        accountNumber:
+          type: string
+        numberDocumentClient:
+          type: string
+        maintenanceFee:
+          type: number
+        maximumMonthlyMovements:
+          type: integer
+
+    MovementPassiveProductRequest:
+      type: object
+      required:
+        - accountNumber
+        - typeMovement
+        - amount
+      properties:
+        accountNumber:
+          type: string
+        typeMovement:
+          type: string
+        amount:
+          type: number
+
+    MovementPassiveProductResponseList:
+      type: array
+      items:
+        type: object
+        properties:
+          accountNumber:
+            type: string
+          typeMovement:
+            type: string
+          amount:
+            type: number
+          previousBalance:
+            type: number
+          newBalance:
+            type: number
+          dateRegister:
+            type: string
+            format: date-time
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+          example: El movimiento ha sido registrado correctamente

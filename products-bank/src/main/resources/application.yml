@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: products
+  mongodb:
+    uri: mongodb://localhost:27017/bank
+
+springdoc:
+ api-docs:
+   enabled: true
+   path: /v3/api-docs
+ swagger-ui:
+   enabled: true
+   path: /swagger-ui.html
+
+external:
+ api:
+  client-bank: http://localhost:8080/clients/

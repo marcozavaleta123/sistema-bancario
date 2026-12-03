@@ -1,0 +1,30 @@
+package com.pe.products.infraestructure.persistence.document;
+
+import java.math.BigDecimal;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import com.pe.products.domain.enums.TypePassiveProductEnum;
+
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Builder
+@Document(collection = "passiveProducts")
+public class PassiveProductDocument {
+	
+	@Id
+	private String id;
+	
+	private TypePassiveProductEnum accountType;
+    private String accountNumber;
+    private String numberDocumentClient;
+    private BigDecimal maintenanceFee;
+    private Integer maximumMonthlyMovements;
+    private BigDecimal balance;
+
+}

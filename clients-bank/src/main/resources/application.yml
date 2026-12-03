@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: clients
+  mongodb:
+    uri: mongodb://localhost:27017/bank
+
+springdoc:
+ api-docs:
+   enabled: true
+   path: /v3/api-docs
+ swagger-ui:
+   enabled: true
+   path: /swagger-ui.html
