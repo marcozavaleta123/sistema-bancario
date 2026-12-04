@@ -1,8 +1,12 @@
 package com.pe.products.infraestructure.mapper;
 
+import java.util.List;
+
 import com.pe.products.api.dto.PassiveProductRequest;
+import com.pe.products.api.dto.PersonRequest;
 import com.pe.products.domain.enums.TypePassiveProductEnum;
 import com.pe.products.domain.model.PassiveProduct;
+import com.pe.products.domain.model.Person;
 import com.pe.products.infraestructure.persistence.document.PassiveProductDocument;
 
 public class PassiveProductMapper {
@@ -15,6 +19,8 @@ public class PassiveProductMapper {
 				.maintenanceFee(document.getMaintenanceFee())
 				.maximumMonthlyMovements(document.getMaximumMonthlyMovements())
 				.balance(document.getBalance())
+				.holders(document.getHolders())
+				.signatories(document.getSignatories())
 				.build();
     }
 	
@@ -27,6 +33,8 @@ public class PassiveProductMapper {
 				.maintenanceFee(passiveProduct.getMaintenanceFee())
 				.maximumMonthlyMovements(passiveProduct.getMaximumMonthlyMovements())
 				.balance(passiveProduct.getBalance())
+				.holders(passiveProduct.getHolders())
+				.signatories(passiveProduct.getSignatories())
 				.build();
     }
 	
@@ -37,7 +45,18 @@ public class PassiveProductMapper {
 				.numberDocumentClient(request.getNumberDocumentClient())
 				.maintenanceFee(request.getMaintenanceFee())
 				.maximumMonthlyMovements(request.getMaximumMonthlyMovements())
+				.holders(toPerson(request.getHolders()))
+				.signatories(toPerson(request.getSignatories()))
 				.build();
     }
+
+	private static List<Person> toPerson(List<PersonRequest> people) {
+		return people.stream()
+				.map(person -> Person.builder()
+						.numberDocument(person.getNumberDocument())
+						.name(person.getName())
+						.build())
+				.toList();
+	}
 
 }

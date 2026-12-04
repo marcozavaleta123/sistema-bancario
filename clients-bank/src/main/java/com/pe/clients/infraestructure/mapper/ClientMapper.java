@@ -11,7 +11,8 @@ public class ClientMapper {
 	public static Client documentToClient(ClientDocument document) {
 		return Client.builder()
 				.id(document.getId())
-				.typeClient(document.getTypeClient().getValue())
+				.typeClient(document.getTypeClient().name())
+				.dscTypeClient(document.getTypeClient().getValue())
 				.numberDocument(document.getNumberDocument())
 				.name(document.getName())
 				.email(document.getEmail())
@@ -41,9 +42,11 @@ public class ClientMapper {
     }
 	
 	public static ClientResponse clientToResponse(Client client) {
+		TypeClientEnum typeClient = client.getTypeClient().equals(TypeClientEnum.P.name()) ? TypeClientEnum.P : TypeClientEnum.E;
 		return ClientResponse.builder()
 				.id(client.getId())
-				.typeClient(client.getTypeClient())
+				.typeClient(typeClient.name())
+				.dscTypeClient(typeClient.getValue())
 				.numberDocument(client.getNumberDocument())
 				.name(client.getName())
 				.email(client.getEmail())

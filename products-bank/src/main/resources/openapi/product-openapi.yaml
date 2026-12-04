@@ -132,6 +132,22 @@ components:
           type: number
         maximumMonthlyMovements:
           type: integer
+        holders:
+          type: array
+          items:
+            $ref: '#/components/schemas/PersonRequest'
+        signatories:
+          type: array
+          items:
+            $ref: '#/components/schemas/PersonRequest'
+
+    PersonRequest:
+      type: object
+      properties:
+        numberDocument:
+          type: string
+        name:
+          type: string
 
     MovementPassiveProductRequest:
       type: object

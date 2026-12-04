@@ -5,11 +5,13 @@ import java.math.BigDecimal;
 import org.springframework.stereotype.Service;
 
 import com.pe.products.application.exception.AppException;
+import com.pe.products.domain.enums.TypeClientEnum;
 import com.pe.products.domain.enums.TypePassiveProductEnum;
 import com.pe.products.domain.model.PassiveProduct;
 import com.pe.products.domain.port.in.PassiveProductUseCase;
 import com.pe.products.domain.port.out.ClientBankOutPort;
 import com.pe.products.domain.port.out.PassiveProductRepositoryOutPort;
+import com.pe.products.infraestructure.adapter.out.external.bank.dto.ClientBankDto;
 
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
@@ -24,19 +26,34 @@ public class PassiveProductService implements PassiveProductUseCase {
 	@Override
 	public Mono<String> create(PassiveProduct passiveProduct) {
 		return clientBankOutPort.findByNumberDocument(passiveProduct.getNumberDocumentClient())
-			.flatMap(clientBankDto -> {
-				if(!passiveProduct.getAccountType().equals(TypePassiveProductEnum.P.name())) {
-					return passiveProductRepositoryOutPort.countByNumberDocumentClientAndAccountType(passiveProduct.getNumberDocumentClient(), passiveProduct.getAccountType())
-							.flatMap(count -> countAccountType(count, passiveProduct));
-				} else {
-					return save(passiveProduct);
-				}	
-		    });
+			.flatMap(clientBankDto -> validateConditions(clientBankDto, passiveProduct));
+	}
+	
+	private Mono<String> validateConditions(ClientBankDto clientBankDto, PassiveProduct passiveProduct) {
+		if(clientBankDto.getTypeClient().equals(TypeClientEnum.E.name())) {
+			if(passiveProduct.getAccountType().equals(TypePassiveProductEnum.P.name()) || passiveProduct.getAccountType().equals(TypePassiveProductEnum.A.name())) {
+				return Mono.error(new AppException("El cliente empresarial cuyo número de documento es : "
+		                          + passiveProduct.getNumberDocumentClient()
+		                          + " no puede tener una cuenta bancaria de tipo : "
+		                          + TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()).getValue()));
+			}
+			
+			if(passiveProduct.getHolders().isEmpty()) {
+				return Mono.error(new AppException("El cliente empresarial cuyo número de documento es : "
+		                          + passiveProduct.getNumberDocumentClient()
+		                          + " debe tener al menos un titular en la cuenta bancaria"));
+			}
+			
+			return save(passiveProduct);
+		} else {
+			return passiveProductRepositoryOutPort.countByNumberDocumentClientAndAccountType(passiveProduct.getNumberDocumentClient(), passiveProduct.getAccountType())
+					.flatMap(count -> countAccountType(count, passiveProduct));
+		}
 	}
 	
 	private Mono<String> countAccountType(Long countAccountType, PassiveProduct passiveProduct) {
-		if(countAccountType > 0) {
-			return Mono.error(new AppException("El cliente cuyo número de documento es : "
+		if(!passiveProduct.getAccountType().equals(TypePassiveProductEnum.P.name()) && countAccountType > 0) {
+			return Mono.error(new AppException("El cliente personal cuyo número de documento es : "
 		                          + passiveProduct.getNumberDocumentClient()
 		                          + " solo puede tener una cuenta bancaria de tipo : "
 		                          + TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()).getValue()));

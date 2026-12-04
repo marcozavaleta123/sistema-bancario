@@ -11,6 +11,7 @@ public class Client {
 
   private String id;
   private String typeClient;
+  private String dscTypeClient;
   private String numberDocument;
   private String name;
   private String email;

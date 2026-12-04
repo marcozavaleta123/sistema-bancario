@@ -124,6 +124,8 @@ components:
             Tipo de cliente:
             - P: Personal
             - E: Empresarial
+        dscTypeClient:
+          type: string
         numberDocument:
           type: string
         name:

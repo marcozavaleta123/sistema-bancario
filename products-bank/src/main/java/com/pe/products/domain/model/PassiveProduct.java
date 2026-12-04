@@ -1,6 +1,7 @@
 package com.pe.products.domain.model;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import com.pe.products.domain.enums.TypePassiveProductEnum;
 
@@ -18,7 +19,9 @@ public class PassiveProduct {
     private String numberDocumentClient;
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
-    
+    private List<Person> holders;
+    private List<Person> signatories;
+        
     @Builder.Default
     private BigDecimal balance = BigDecimal.ZERO;
     
