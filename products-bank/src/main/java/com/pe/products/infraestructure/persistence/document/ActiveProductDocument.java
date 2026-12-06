@@ -5,8 +5,6 @@ import java.math.BigDecimal;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import com.pe.products.domain.enums.CreditTypeActiveProductEnum;
-
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,10 +19,11 @@ public class ActiveProductDocument {
 	private String id;
 	
 	private String numberDocumentClient;
-	private CreditTypeActiveProductEnum creditType;
-	private int numberCredits;
-	private String creditCard;
-	private String accountBankNumber;
-	private BigDecimal creditCardLimit;
+	private String codeCredit;
+	private String creditType;
+	private BigDecimal amountCredits;
+	
+	@Builder.Default
+	private BigDecimal amountPaid = BigDecimal.ZERO;
 
 }

@@ -1,0 +1,21 @@
+package com.pe.products.infraestructure.util;
+
+import java.security.SecureRandom;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
+public class RandomUtil {
+	
+    private static final String CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+	
+    private static final SecureRandom RANDOM = new SecureRandom();
+	
+	public static String generateCode() {
+		return IntStream.range(0, 5)
+                .mapToObj(i -> String.valueOf(
+                        CARACTERES.charAt(RANDOM.nextInt(CARACTERES.length()))
+                ))
+                .collect(Collectors.joining());
+    }
+
+}

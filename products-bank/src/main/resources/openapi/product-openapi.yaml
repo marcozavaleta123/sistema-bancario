@@ -106,33 +106,48 @@ paths:
               schema:
                 $ref: '#/components/schemas/MessageResponse'
 
+  /active-products/payments:
+    post:
+      tags:
+        - Active Products
+      summary: Registrar el pago de un crédito bancario activo
+      operationId: paymentActiveProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentActiveProductRequest'
+      responses:
+        '201':
+          description: Pago procesado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
 components:
   schemas:
     ActiveProductRequest:
       type: object
       required:
         - numberDocumentClient
-        - creditType
-        - numberCredits
-        - creditCard
-        - accountBankNumber
+        - amountCredits
       properties:
         numberDocumentClient:
           type: string
-        creditType:
+        amountCredits:
+          type: number
+
+    PaymentActiveProductRequest:
+      type: object
+      required:
+        - codeCredit
+        - amountPaid
+      properties:
+        codeCredit:
           type: string
-          description: |
-            Tipo de crédito:
-            - P: Personal
-            - E: Empresarial
-        numberCredits:
-          type: integer
-          format: int32
-        creditCard:
-          type: string
-        accountBankNumber:
-          type: string
-        creditCardLimit:
+        amountPaid:
           type: number
 
     PassiveProductRequest:
