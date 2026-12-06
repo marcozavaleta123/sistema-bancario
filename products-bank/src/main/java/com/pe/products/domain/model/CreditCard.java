@@ -15,5 +15,6 @@ public class CreditCard {
 	private String creditType;
 	private String numberCreditCard;
 	private BigDecimal limitCreditCard;
+	private BigDecimal consumerCurrent;
 
 }

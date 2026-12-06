@@ -17,5 +17,12 @@ public class RandomUtil {
                 ))
                 .collect(Collectors.joining());
     }
+	
+	public static String generateNumberCreditCard() {
+		return IntStream.range(0, 16)
+                .map(i -> i == 0 ? RANDOM.nextInt(9) + 1 : RANDOM.nextInt(10))
+                .mapToObj(String::valueOf)
+                .collect(Collectors.joining());
+    }
 
 }

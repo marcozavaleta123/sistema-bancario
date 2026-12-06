@@ -13,6 +13,8 @@ tags:
     description: Operaciones de productos bancarios pasivos
   - name: Active Products
     description: Operaciones de productos bancarios activos
+  - name: Credit Cards
+    description: Operaciones de tarjetas de crédito
 
 paths:
   /passive-products:
@@ -126,6 +128,46 @@ paths:
               schema:
                 $ref: '#/components/schemas/MessageResponse'
 
+  /credit-cards:
+    post:
+      tags:
+        - Credit Cards
+      summary: Crear una nueva tarjeta de crédito para un cliente
+      operationId: createCreditCard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreditCardRequest'
+      responses:
+        '201':
+          description: Tarjeta de crédito creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+  /credit-cards/consumers:
+    post:
+      tags:
+        - Credit Cards
+      summary: Registrar el consumo asociado a una tarjeta de crédito
+      operationId: consumeCreditCard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsumeCreditCardRequest'
+      responses:
+        '201':
+          description: Consumo registrado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
 components:
   schemas:
     ActiveProductRequest:
@@ -223,6 +265,30 @@ components:
           dateRegister:
             type: string
             format: date-time
+
+    CreditCardRequest:
+      type: object
+      required:
+        - numberDocumentClient
+        - limitCreditCard
+      properties:
+        numberDocumentClient:
+          type: string
+        limitCreditCard:
+          type: number
+
+    ConsumeCreditCardRequest:
+      type: object
+      required:
+        - numberCreditCard
+        - amount
+      properties:
+        numberCreditCard:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
 
     MessageResponse:
       type: object
