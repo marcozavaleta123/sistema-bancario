@@ -2,8 +2,8 @@ package com.pe.clients.infraestructure.mapper;
 
 import com.pe.clients.api.dto.ClientRequest;
 import com.pe.clients.api.dto.ClientResponse;
+import com.pe.clients.domain.enums.TypeClientEnum;
 import com.pe.clients.domain.model.Client;
-import com.pe.clients.infraestructure.enums.TypeClientEnum;
 import com.pe.clients.infraestructure.persistence.document.ClientDocument;
 
 public class ClientMapper {
@@ -21,9 +21,8 @@ public class ClientMapper {
     }
 	
 	public static ClientDocument clientToDocument(Client client) {
-		TypeClientEnum typeClient = client.getTypeClient().equals(TypeClientEnum.P.name()) ? TypeClientEnum.P : TypeClientEnum.E;
 		return ClientDocument.builder()
-				.typeClient(typeClient)
+				.typeClient(TypeClientEnum.valueOf(client.getTypeClient()))
 				.numberDocument(client.getNumberDocument())
 				.name(client.getName())
 				.email(client.getEmail())

@@ -3,7 +3,7 @@ package com.pe.clients.infraestructure.persistence.document;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import com.pe.clients.infraestructure.enums.TypeClientEnum;
+import com.pe.clients.domain.enums.TypeClientEnum;
 
 import lombok.Builder;
 import lombok.Getter;
