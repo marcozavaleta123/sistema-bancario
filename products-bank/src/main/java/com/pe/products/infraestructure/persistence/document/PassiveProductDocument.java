@@ -28,6 +28,7 @@ public class PassiveProductDocument {
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
     private BigDecimal balance;
+    private BigDecimal minimumAmount;
     private List<Person> holders;
     private List<Person> signatories;
 

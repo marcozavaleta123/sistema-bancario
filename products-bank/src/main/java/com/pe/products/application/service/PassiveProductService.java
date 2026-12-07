@@ -1,13 +1,17 @@
 package com.pe.products.application.service;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.pe.products.application.exception.AppException;
 import com.pe.products.domain.enums.TypeClientEnum;
-import com.pe.products.domain.enums.TypePassiveProductEnum;
+import com.pe.products.domain.exception.ModelException;
 import com.pe.products.domain.model.PassiveProduct;
+import com.pe.products.domain.model.Person;
+import com.pe.products.domain.policy.PassiveProductPolicy;
+import com.pe.products.domain.port.in.CreditCardUseCase;
 import com.pe.products.domain.port.in.PassiveProductUseCase;
 import com.pe.products.domain.port.out.ClientBankOutPort;
 import com.pe.products.domain.port.out.PassiveProductRepositoryOutPort;
@@ -22,44 +26,48 @@ public class PassiveProductService implements PassiveProductUseCase {
 
 	private final PassiveProductRepositoryOutPort passiveProductRepositoryOutPort;
 	private final ClientBankOutPort clientBankOutPort;
-	
+	private final CreditCardUseCase creditCardUseCase;
+
 	@Override
 	public Mono<String> create(PassiveProduct passiveProduct) {
 		return clientBankOutPort.findByNumberDocument(passiveProduct.getNumberDocumentClient())
-			.flatMap(clientBankDto -> validateConditions(clientBankDto, passiveProduct));
+				.flatMap(clientBankDto -> validateConditions(clientBankDto, passiveProduct)
+				.then(save(passiveProduct)));
+	}
+
+	private Mono<Void> validateConditions(ClientBankDto clientBankDto, PassiveProduct passiveProduct) {
+		TypeClientEnum typeClient = TypeClientEnum.fromCode(clientBankDto.getTypeClient());
+		String accountType = passiveProduct.getAccountType();
+		String numberDocumentClient = passiveProduct.getNumberDocumentClient();
+System.out.println(typeClient.name());
+		return switch (typeClient) {
+			case P -> conditionsPersonal(accountType, numberDocumentClient, typeClient.getValue());
+			case E -> conditionsCompany(accountType, numberDocumentClient, passiveProduct.getHolders());
+			case V -> conditionsVip(passiveProduct.getMinimumAmount()).then(validateCreditCardExists(numberDocumentClient));
+			case PY -> validateCreditCardExists(numberDocumentClient);
+		};
 	}
 	
-	private Mono<String> validateConditions(ClientBankDto clientBankDto, PassiveProduct passiveProduct) {
-		if(clientBankDto.getTypeClient().equals(TypeClientEnum.E.name())) {
-			if(passiveProduct.getAccountType().equals(TypePassiveProductEnum.P.name()) || passiveProduct.getAccountType().equals(TypePassiveProductEnum.A.name())) {
-				return Mono.error(new AppException("El cliente empresarial cuyo número de documento es : "
-		                          + passiveProduct.getNumberDocumentClient()
-		                          + " no puede tener una cuenta bancaria de tipo : "
-		                          + TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()).getValue()));
-			}
-			
-			if(passiveProduct.getHolders().isEmpty()) {
-				return Mono.error(new AppException("El cliente empresarial cuyo número de documento es : "
-		                          + passiveProduct.getNumberDocumentClient()
-		                          + " debe tener al menos un titular en la cuenta bancaria"));
-			}
-			
-			return save(passiveProduct);
-		} else {
-			return passiveProductRepositoryOutPort.countByNumberDocumentClientAndAccountType(passiveProduct.getNumberDocumentClient(), passiveProduct.getAccountType())
-					.flatMap(count -> countAccountType(count, passiveProduct));
-		}
+	private Mono<Void> conditionsPersonal(String accountType, String numberDocumentClient, String dscTypeClient) {
+		return passiveProductRepositoryOutPort.countByNumberDocumentClientAndAccountType(numberDocumentClient, accountType)
+				.flatMap(count -> Mono.<Void>fromRunnable(() -> PassiveProductPolicy.validateAccountTypeLimit(count, accountType, numberDocumentClient, dscTypeClient))
+						.onErrorMap(ModelException.class, ex -> new AppException(ex.getMessage())));
 	}
 	
-	private Mono<String> countAccountType(Long countAccountType, PassiveProduct passiveProduct) {
-		if(!passiveProduct.getAccountType().equals(TypePassiveProductEnum.P.name()) && countAccountType > 0) {
-			return Mono.error(new AppException("El cliente personal cuyo número de documento es : "
-		                          + passiveProduct.getNumberDocumentClient()
-		                          + " solo puede tener una cuenta bancaria de tipo : "
-		                          + TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()).getValue()));
-		}
-		
-		return save(passiveProduct);
+	private Mono<Void> conditionsCompany(String accountType, String numberDocumentClient, List<Person> holders) {
+		return Mono.<Void>fromRunnable(() -> PassiveProductPolicy.policyCompany(accountType, numberDocumentClient, holders))
+				.onErrorMap(ModelException.class, ex -> new AppException(ex.getMessage()));
+	}
+
+	private Mono<Void> conditionsVip(BigDecimal minimumAmount) {
+		return Mono.<Void>fromRunnable(() -> PassiveProductPolicy.policyVip(TypeClientEnum.V.name(), minimumAmount))
+				.onErrorMap(ModelException.class, ex -> new AppException(ex.getMessage()));
+	}
+
+	private Mono<Void> validateCreditCardExists(String numberDocumentClient) {
+		return creditCardUseCase.findByNumberDocumentClient(numberDocumentClient)
+				.switchIfEmpty(Mono.error(new AppException("Para crear una cuenta asociada a un cliente VIP o PYME debe contar con una tarjeta de crédito")))
+				.then();
 	}
 
 	private Mono<String> save(PassiveProduct passiveProduct) {

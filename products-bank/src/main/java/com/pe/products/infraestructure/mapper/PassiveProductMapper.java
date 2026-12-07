@@ -19,6 +19,7 @@ public class PassiveProductMapper {
 				.maintenanceFee(document.getMaintenanceFee())
 				.maximumMonthlyMovements(document.getMaximumMonthlyMovements())
 				.balance(document.getBalance())
+				.minimumAmount(document.getMinimumAmount())
 				.holders(document.getHolders())
 				.signatories(document.getSignatories())
 				.build();
@@ -33,6 +34,7 @@ public class PassiveProductMapper {
 				.maintenanceFee(passiveProduct.getMaintenanceFee())
 				.maximumMonthlyMovements(passiveProduct.getMaximumMonthlyMovements())
 				.balance(passiveProduct.getBalance())
+				.minimumAmount(passiveProduct.getMinimumAmount())
 				.holders(passiveProduct.getHolders())
 				.signatories(passiveProduct.getSignatories())
 				.build();
@@ -45,6 +47,7 @@ public class PassiveProductMapper {
 				.numberDocumentClient(request.getNumberDocumentClient())
 				.maintenanceFee(request.getMaintenanceFee())
 				.maximumMonthlyMovements(request.getMaximumMonthlyMovements())
+				.minimumAmount(request.getMinimumAmount())
 				.holders(toPerson(request.getHolders()))
 				.signatories(toPerson(request.getSignatories()))
 				.build();

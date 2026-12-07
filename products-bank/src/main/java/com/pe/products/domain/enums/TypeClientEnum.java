@@ -1,5 +1,7 @@
 package com.pe.products.domain.enums;
 
+import com.pe.products.domain.exception.ModelException;
+
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 
@@ -7,12 +9,22 @@ import lombok.RequiredArgsConstructor;
 public enum TypeClientEnum {
 	
 	P("PERSONAL"),
-    E("EMPRESARIAL");
+    E("EMPRESARIAL"),
+	V("VIP"),
+    PY("PYME");
 	
 	private final String value;
 	
-    public String getValue() {
+	public String getValue() {
 		return value;
+	}
+	
+	public static TypeClientEnum fromCode(String code) {
+		try {
+			return TypeClientEnum.valueOf(code);
+		} catch (IllegalArgumentException | NullPointerException ex) {
+			throw new ModelException("Tipo de cliente no permitido: " + code);
+		}
 	}
 
 }

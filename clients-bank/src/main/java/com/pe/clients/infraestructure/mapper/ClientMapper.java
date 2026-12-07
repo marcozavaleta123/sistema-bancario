@@ -41,7 +41,7 @@ public class ClientMapper {
     }
 	
 	public static ClientResponse clientToResponse(Client client) {
-		TypeClientEnum typeClient = client.getTypeClient().equals(TypeClientEnum.P.name()) ? TypeClientEnum.P : TypeClientEnum.E;
+		TypeClientEnum typeClient = TypeClientEnum.fromCode(client.getTypeClient());
 		return ClientResponse.builder()
 				.id(client.getId())
 				.typeClient(typeClient.name())

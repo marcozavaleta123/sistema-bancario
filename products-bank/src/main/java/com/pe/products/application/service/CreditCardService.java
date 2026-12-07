@@ -31,7 +31,7 @@ public class CreditCardService implements CreditCardUseCase {
 
 	@Override
 	public Mono<CreditCard> findByNumberDocumentClient(String numberDocumentClient) {
-		return null;
+		return creditCardOutPort.findByNumberDocumentClient(numberDocumentClient);
 				
 	}
 

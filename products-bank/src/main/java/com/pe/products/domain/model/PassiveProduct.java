@@ -19,6 +19,7 @@ public class PassiveProduct {
     private String numberDocumentClient;
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
+    private BigDecimal minimumAmount;
     private List<Person> holders;
     private List<Person> signatories;
         
