@@ -31,15 +31,18 @@ public class PassiveProductService implements PassiveProductUseCase {
 	@Override
 	public Mono<String> create(PassiveProduct passiveProduct) {
 		return clientBankOutPort.findByNumberDocument(passiveProduct.getNumberDocumentClient())
-				.flatMap(clientBankDto -> validateConditions(clientBankDto, passiveProduct)
-				.then(save(passiveProduct)));
+				.flatMap(clientBankDto -> {
+                          passiveProduct.setClientType(clientBankDto.getTypeClient());
+                          return validateConditions(clientBankDto, passiveProduct)
+                .then(save(passiveProduct));
+});
 	}
 
 	private Mono<Void> validateConditions(ClientBankDto clientBankDto, PassiveProduct passiveProduct) {
 		TypeClientEnum typeClient = TypeClientEnum.fromCode(clientBankDto.getTypeClient());
 		String accountType = passiveProduct.getAccountType();
 		String numberDocumentClient = passiveProduct.getNumberDocumentClient();
-System.out.println(typeClient.name());
+
 		return switch (typeClient) {
 			case P -> conditionsPersonal(accountType, numberDocumentClient, typeClient.getValue());
 			case E -> conditionsCompany(accountType, numberDocumentClient, passiveProduct.getHolders());
@@ -78,7 +81,6 @@ System.out.println(typeClient.name());
 				.map(savedPassive -> "El número de cuenta : "
 								+ savedPassive.getAccountNumber() + " asociado al cliente cuyo número de documento es :"
 								+ savedPassive.getNumberDocumentClient() + " ha sido creado correctamente")
-
 				);
 	}
 

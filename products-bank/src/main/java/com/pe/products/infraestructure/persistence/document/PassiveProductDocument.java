@@ -22,6 +22,7 @@ public class PassiveProductDocument {
 	@Id
 	private String id;
 	
+	private String clientType;
 	private TypePassiveProductEnum accountType;
     private String accountNumber;
     private String numberDocumentClient;
@@ -29,6 +30,8 @@ public class PassiveProductDocument {
     private Integer maximumMonthlyMovements;
     private BigDecimal balance;
     private BigDecimal minimumAmount;
+    private int maxCommissionFreeTransactions;
+    private BigDecimal comissionTransactions;
     private List<Person> holders;
     private List<Person> signatories;
 

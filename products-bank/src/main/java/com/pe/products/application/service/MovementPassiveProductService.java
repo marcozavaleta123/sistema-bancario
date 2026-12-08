@@ -49,7 +49,8 @@ public class MovementPassiveProductService implements MovementPassiveProductUseC
 	}
 	
 	private Mono<String> validateConditions(PassiveProduct passiveProduct, MovementPassiveProduct movement, int countMovements){
-		if (passiveProduct.getMaximumMonthlyMovements() != -1 && countMovements++ >= passiveProduct.getMaximumMonthlyMovements()) {
+		countMovements = countMovements + 1;
+		if (passiveProduct.getMaximumMonthlyMovements() != -1 && countMovements >= passiveProduct.getMaximumMonthlyMovements()) {
 			return Mono.error(new AppException("Se ha alcanzado el límite de movimientos mensuales para la cuenta bancaria : "
 					+ movement.getAccountNumber()));
 		}
@@ -64,6 +65,11 @@ public class MovementPassiveProductService implements MovementPassiveProductUseC
 			}
 		}else {
 			newBalance = newBalance.add(movement.getAmount());
+		}
+				
+		if(countMovements > passiveProduct.getMaxCommissionFreeTransactions()) {
+			BigDecimal comission = newBalance.multiply(passiveProduct.getComissionTransactions());
+			newBalance = newBalance.subtract(comission);
 		}
 		
 		movement.setPreviousBalance(previousBalance);

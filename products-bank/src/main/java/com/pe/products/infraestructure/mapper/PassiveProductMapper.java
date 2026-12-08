@@ -13,6 +13,7 @@ public class PassiveProductMapper {
 	
 	public static PassiveProduct documentToPassive(PassiveProductDocument document) {
 		return PassiveProduct.builder()
+				.clientType(document.getClientType())
 				.accountType(document.getAccountType().getValue())
 				.accountNumber(document.getAccountNumber())
 				.numberDocumentClient(document.getNumberDocumentClient())
@@ -20,6 +21,8 @@ public class PassiveProductMapper {
 				.maximumMonthlyMovements(document.getMaximumMonthlyMovements())
 				.balance(document.getBalance())
 				.minimumAmount(document.getMinimumAmount())
+				.maxCommissionFreeTransactions(document.getMaxCommissionFreeTransactions())
+				.comissionTransactions(document.getComissionTransactions())
 				.holders(document.getHolders())
 				.signatories(document.getSignatories())
 				.build();
@@ -28,6 +31,7 @@ public class PassiveProductMapper {
 	public static PassiveProductDocument passiveToDocument(PassiveProduct passiveProduct) {
 		passiveProduct.applyBusinessRules();
 		return PassiveProductDocument.builder()
+				.clientType(passiveProduct.getClientType())
 				.accountType(TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()))
 				.accountNumber(passiveProduct.getAccountNumber())
 				.numberDocumentClient(passiveProduct.getNumberDocumentClient())
@@ -35,11 +39,13 @@ public class PassiveProductMapper {
 				.maximumMonthlyMovements(passiveProduct.getMaximumMonthlyMovements())
 				.balance(passiveProduct.getBalance())
 				.minimumAmount(passiveProduct.getMinimumAmount())
+				.maxCommissionFreeTransactions(passiveProduct.getMaxCommissionFreeTransactions())
+				.comissionTransactions(passiveProduct.getComissionTransactions())
 				.holders(passiveProduct.getHolders())
 				.signatories(passiveProduct.getSignatories())
 				.build();
     }
-	
+
 	public static PassiveProduct requestToPassiveProduct(PassiveProductRequest request) {
 		return PassiveProduct.builder()
 				.accountType(request.getAccountType())
@@ -48,6 +54,8 @@ public class PassiveProductMapper {
 				.maintenanceFee(request.getMaintenanceFee())
 				.maximumMonthlyMovements(request.getMaximumMonthlyMovements())
 				.minimumAmount(request.getMinimumAmount())
+				.maxCommissionFreeTransactions(request.getMaxCommissionFreeTransactions())
+				.comissionTransactions(request.getComissionTransactions())
 				.holders(toPerson(request.getHolders()))
 				.signatories(toPerson(request.getSignatories()))
 				.build();

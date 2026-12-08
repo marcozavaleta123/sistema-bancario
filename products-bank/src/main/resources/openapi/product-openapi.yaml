@@ -218,6 +218,12 @@ components:
           type: integer
         minimumAmount:
           type: number
+        maxCommissionFreeTransactions:
+          type: integer
+        numberTransactions:
+          type: integer
+        comissionTransactions:
+          type: number
         holders:
           type: array
           items:

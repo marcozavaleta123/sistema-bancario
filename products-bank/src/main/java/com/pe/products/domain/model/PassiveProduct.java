@@ -3,6 +3,7 @@ package com.pe.products.domain.model;
 import java.math.BigDecimal;
 import java.util.List;
 
+import com.pe.products.domain.enums.TypeClientEnum;
 import com.pe.products.domain.enums.TypePassiveProductEnum;
 
 import lombok.Builder;
@@ -14,12 +15,16 @@ import lombok.Setter;
 @Builder
 public class PassiveProduct {
 	
+	private String clientType;
 	private String accountType;
     private String accountNumber;
     private String numberDocumentClient;
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
     private BigDecimal minimumAmount;
+    private int maxCommissionFreeTransactions;
+    private BigDecimal comissionTransactions;
+
     private List<Person> holders;
     private List<Person> signatories;
         
@@ -27,6 +32,12 @@ public class PassiveProduct {
     private BigDecimal balance = BigDecimal.ZERO;
     
     public void applyBusinessRules() {
+		switch (TypeClientEnum.fromCode(clientType)) {
+		    case V -> accountType = TypePassiveProductEnum.A.name();
+
+		    case PY -> accountType = TypePassiveProductEnum.C.name();
+		}
+
     	switch (TypePassiveProductEnum.fromCode(accountType)) {
 	        case A -> maintenanceFee = BigDecimal.ZERO;
 	
@@ -37,6 +48,6 @@ public class PassiveProduct {
 	            maximumMonthlyMovements = 1;
 	        }
         }
-    }
+	}
 
 }

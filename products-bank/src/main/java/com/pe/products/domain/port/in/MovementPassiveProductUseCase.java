@@ -9,7 +9,7 @@ import reactor.core.publisher.Mono;
 
 public interface MovementPassiveProductUseCase {
 	
-	Mono<String> createMovement(MovementPassiveProduct ovementPassiveProduct);
+	Mono<String> createMovement(MovementPassiveProduct movementPassiveProduct);
 	
 	Flux<MovementPassiveProduct> getMovementsByAccountNumber(String accountNumber, LocalDateTime startDate, LocalDateTime endDate);
 

@@ -17,6 +17,7 @@ public class MovementPassiveProduct {
 	private BigDecimal amount;
 	private BigDecimal previousBalance;
 	private BigDecimal newBalance;
+	private BigDecimal comissionTransactions;
 	private LocalDateTime dateRegister;
 
 }
