@@ -15,6 +15,8 @@ tags:
     description: Operaciones de productos bancarios activos
   - name: Credit Cards
     description: Operaciones de tarjetas de crédito
+  - name: Mobile Wallet Yanki
+    description: Operaciones relacionadas al monedero móvil
 
 paths:
   /passive-products:
@@ -28,14 +30,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PassiveProductRequest'
+              $ref: "#/components/schemas/PassiveProductRequest"
       responses:
-        '201':
+        "201":
           description: Producto pasivo creado
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
 
   /passive-products/movements:
     post:
@@ -48,14 +50,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/MovementPassiveProductRequest'
+              $ref: "#/components/schemas/MovementPassiveProductRequest"
       responses:
-        '201':
+        "201":
           description: Movimiento bancario exitoso
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
 
     get:
       tags:
@@ -81,12 +83,32 @@ paths:
             type: string
             format: date-time
       responses:
-        '200':
+        "200":
           description: Lista de movimientos bancarios
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MovementPassiveProductResponseList'
+                $ref: "#/components/schemas/MovementPassiveProductResponseList"
+
+  /passive-products/transfers:
+    post:
+      tags:
+        - Passive Products
+      summary: Realizar una transferencia bancaria
+      operationId: createPassiveTransfer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferPassiveProductRequest"
+      responses:
+        "201":
+          description: Transferencia bancaria exitosa
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
 
   /active-products:
     post:
@@ -99,14 +121,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ActiveProductRequest'
+              $ref: "#/components/schemas/ActiveProductRequest"
       responses:
-        '201':
+        "201":
           description: Producto activo creado
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
 
   /active-products/payments:
     post:
@@ -119,14 +141,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/PaymentActiveProductRequest'
+              $ref: "#/components/schemas/PaymentActiveProductRequest"
       responses:
-        '201':
-          description: Pago procesado correctamente
+        "202":
+          description: Pago aceptado para su procesamiento
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
 
   /credit-cards:
     post:
@@ -139,14 +161,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreditCardRequest'
+              $ref: "#/components/schemas/CreditCardRequest"
       responses:
-        '201':
+        "201":
           description: Tarjeta de crédito creada
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
 
   /credit-cards/consumers:
     post:
@@ -159,14 +181,102 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ConsumeCreditCardRequest'
+              $ref: "#/components/schemas/ConsumeCreditCardRequest"
       responses:
-        '201':
+        "201":
           description: Consumo registrado correctamente
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MessageResponse'
+                $ref: "#/components/schemas/MessageResponse"
+
+  /wallet-yanki:
+    post:
+      tags:
+        - Mobile Wallet Yanki
+      summary: Registrar una nueva cuenta en el monedero móvil
+      operationId: createWallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WalletRequest"
+      responses:
+        "201":
+          description: Billetera registrada correctamente en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "409":
+          description: El documento o celular ya está asociado a una billetera con datos diferentes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "500":
+          description: No se pudo registrar la billetera en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "503":
+          description: No fue posible comunicarse con Kafka
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "504":
+          description: No se recibió confirmación del registro dentro del tiempo esperado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /wallet-yanki/pay:
+    post:
+      tags:
+        - Mobile Wallet Yanki
+      summary: Registrar un pago en el monedero móvil
+      operationId: payWallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PayWalletRequest"
+      responses:
+        "201":
+          description: Pago registrado correctamente en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "409":
+          description: El celular emisor o receptor no existe, o ambos celulares son iguales
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "500":
+          description: No se pudo registrar el pago en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "503":
+          description: No fue posible comunicarse con Kafka
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "504":
+          description: No se recibió confirmación del pago dentro del tiempo esperado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
 
 components:
   schemas:
@@ -227,11 +337,11 @@ components:
         holders:
           type: array
           items:
-            $ref: '#/components/schemas/PersonRequest'
+            $ref: "#/components/schemas/PersonRequest"
         signatories:
           type: array
           items:
-            $ref: '#/components/schemas/PersonRequest'
+            $ref: "#/components/schemas/PersonRequest"
 
     PersonRequest:
       type: object
@@ -274,6 +384,20 @@ components:
             type: string
             format: date-time
 
+    TransferPassiveProductRequest:
+      type: object
+      required:
+        - accountNumber1
+        - accountNumber2
+        - amount
+      properties:
+        accountNumber1:
+          type: string
+        accountNumber2:
+          type: string
+        amount:
+          type: number
+
     CreditCardRequest:
       type: object
       required:
@@ -297,6 +421,55 @@ components:
           type: number
         description:
           type: string
+
+    WalletRequest:
+      type: object
+      required:
+        - documentType
+        - numberDocument
+        - firstName
+        - lastName
+        - cellular
+        - imei
+        - email
+      properties:
+        documentType:
+          type: string
+          description: |
+            Tipo de cuenta:
+            - DNI: DNI
+            - CEX: CEX
+            - P: Pasaporte
+        numberDocument:
+          type: string
+        firstName:
+          type: string
+        lastName:
+           type: string
+        cellular:
+          type: string
+        imei:
+          type: string
+        email:
+          type: string
+
+    PayWalletRequest:
+      type: object
+      required:
+        - cellular1
+        - cellular2
+        - amount
+        - description
+      properties:
+        cellular1:
+          type: string
+        cellular2:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+
 
     MessageResponse:
       type: object

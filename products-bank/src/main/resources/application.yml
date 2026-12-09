@@ -6,6 +6,34 @@ spring:
     name: products
   mongodb:
     uri: mongodb://localhost:27017/bank
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: wallet-consumer
+      key-deserializer: org.apache.kafka.common.serialization.LongDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.LongSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      properties:
+        "[request.timeout.ms]": 15000
+        "[retry.backoff.ms]": 1000
+        "[compression.type]": snappy
+    template:
+      default-topic: ${KAFKA_WALLET_TOPIC:topic-wallet}
+
+app:
+  kafka:
+    topics:
+      pay-wallet: ${KAFKA_PAY_WALLET_TOPIC:topic-pay-wallet}
+      wallet-response: ${KAFKA_WALLET_RESPONSE_TOPIC:${KAFKA_PAY_WALLET_RESPONSE_TOPIC:topic-wallet-response}}
+    request-reply:
+      timeout: ${KAFKA_PAY_WALLET_REPLY_TIMEOUT:15s}
+      assignment-timeout: ${KAFKA_PAY_WALLET_REPLY_ASSIGNMENT_TIMEOUT:15s}
+    consumer:
+      pay-wallet-group-id: ${KAFKA_PAY_WALLET_GROUP_ID:pay-wallet-consumer}
 
 springdoc:
  api-docs:

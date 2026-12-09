@@ -2,6 +2,7 @@ package com.pe.products.infraestructure.adapter.in.delegate;
 
 import java.time.LocalDateTime;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
@@ -11,11 +12,14 @@ import com.pe.products.api.dto.MessageResponse;
 import com.pe.products.api.dto.MovementPassiveProductRequest;
 import com.pe.products.api.dto.MovementPassiveProductResponseListInner;
 import com.pe.products.api.dto.PassiveProductRequest;
+import com.pe.products.api.dto.TransferPassiveProductRequest;
 import com.pe.products.application.service.MovementPassiveProductService;
 import com.pe.products.application.service.PassiveProductService;
 import com.pe.products.domain.model.PassiveProduct;
+import com.pe.products.domain.port.in.TransferPassiveProductUseCase;
 import com.pe.products.infraestructure.mapper.MovementPassiveMapper;
 import com.pe.products.infraestructure.mapper.PassiveProductMapper;
+import com.pe.products.infraestructure.mapper.TransferPassiveProductMapper;
 
 import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Flux;
@@ -27,6 +31,7 @@ public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate
 
 	private final PassiveProductService passiveProductService;
 	private final MovementPassiveProductService movementPassiveProductService;
+	private final TransferPassiveProductUseCase transferPassiveProductUseCase;
 	
 	@Override
 	public Mono<ResponseEntity<MessageResponse>> createPassiveProduct(Mono<PassiveProductRequest> passiveProductRequest,
@@ -43,6 +48,16 @@ public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate
 				.map(message -> new MessageResponse().message(message))
 				.map(ResponseEntity::ok);
 		
+	}
+
+	@Override
+	public Mono<ResponseEntity<MessageResponse>> createPassiveTransfer(
+			Mono<TransferPassiveProductRequest> transferPassiveProductRequest, ServerWebExchange exchange) {
+		return transferPassiveProductRequest
+				.map(TransferPassiveProductMapper::requestToTransfer)
+				.flatMap(transferPassiveProductUseCase::transfer)
+				.map(message -> ResponseEntity.status(HttpStatus.CREATED)
+						.body(new MessageResponse().message(message)));
 	}
 	
 	@Override
@@ -71,12 +86,4 @@ public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate
 	            .map(ResponseEntity::ok);
 	}
 	
-	private Mono<ResponseEntity<MessageResponse>> createPassiveMovementInternal(
-			PassiveProductRequest request) {
-		PassiveProduct passiveProduct = PassiveProductMapper.requestToPassiveProduct(request);
-
-	    return passiveProductService.create(passiveProduct)
-	    		.map(message -> new MessageResponse().message(message))
-	            .map(ResponseEntity::ok);
-	}
 }
