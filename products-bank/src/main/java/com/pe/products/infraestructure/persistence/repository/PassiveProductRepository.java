@@ -13,11 +13,19 @@ import reactor.core.publisher.Mono;
 public interface PassiveProductRepository extends ReactiveMongoRepository<PassiveProductDocument, String> {
 	
 	Mono<PassiveProductDocument> findByAccountNumber(String accountNumber);
+
+	Mono<PassiveProductDocument> findByAccountNumberAndNumberDocumentClient(
+			String accountNumber, String numberDocumentClient);
 	
 	Mono<Long> countByNumberDocumentClientAndAccountType(String numberDocumentClient, String accountType);
 
 	@Query("{ 'accountNumber': ?0 }")
 	@Update("{ '$set': { 'balance': ?1 } }")
 	Mono<Long> updateBalanceByAccountNumber(String accountNumber, BigDecimal balance);
+
+	@Query("{ 'accountNumber': ?0, 'numberDocumentClient': ?1, 'numberDebitCard': null }")
+	@Update("{ '$set': { 'numberDebitCard': ?2 } }")
+	Mono<Long> assignDebitCardNumberIfUnassigned(
+			String accountNumber, String numberDocumentClient, String numberDebitCard);
 
 }

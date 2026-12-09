@@ -1,6 +1,7 @@
 package com.pe.products.infraestructure.persistence.document;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -22,6 +23,7 @@ public class ActiveProductDocument {
 	private String codeCredit;
 	private String creditType;
 	private BigDecimal amountCredits;
+	private LocalDate dateEnd;
 	
 	@Builder.Default
 	private BigDecimal amountPaid = BigDecimal.ZERO;

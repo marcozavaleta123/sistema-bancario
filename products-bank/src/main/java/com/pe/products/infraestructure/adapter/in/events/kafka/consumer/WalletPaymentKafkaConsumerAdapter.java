@@ -30,7 +30,7 @@ public class WalletPaymentKafkaConsumerAdapter {
 			topics = "${app.kafka.topics.pay-wallet}",
 			groupId = "${app.kafka.consumer.pay-wallet-group-id}",
 			autoStartup = "${spring.kafka.listener.auto-startup:true}")
-	@SendTo("${app.kafka.topics.wallet-response}")
+	@SendTo("${app.kafka.topics.response}")
 	public String consume(ConsumerRecord<Long, String> record) throws Exception {
 		WalletPaymentKafkaReply reply;
 		try {

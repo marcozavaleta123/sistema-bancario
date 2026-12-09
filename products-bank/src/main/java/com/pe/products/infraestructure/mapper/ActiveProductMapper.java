@@ -14,6 +14,7 @@ public class ActiveProductMapper {
 				.creditType(document.getCreditType())
 				.amountCredits(document.getAmountCredits())
 				.amountPaid(document.getAmountPaid())
+				.dateEnd(document.getDateEnd())
 				.build();
     }
 	
@@ -23,6 +24,7 @@ public class ActiveProductMapper {
 				.codeCredit(RandomUtil.generateCode())
 				.creditType(activeProduct.getCreditType())
 				.amountCredits(activeProduct.getAmountCredits())
+				.dateEnd(activeProduct.getDateEnd())
 				.build();
     }
 	
@@ -30,6 +32,7 @@ public class ActiveProductMapper {
 		return ActiveProduct.builder()
 				.numberDocumentClient(request.getNumberDocumentClient())
 				.amountCredits(request.getAmountCredits())
+				.dateEnd(request.getDateEnd())
 				.build();
     }
 

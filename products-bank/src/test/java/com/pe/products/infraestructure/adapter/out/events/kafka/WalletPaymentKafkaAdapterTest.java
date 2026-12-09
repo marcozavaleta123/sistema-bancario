@@ -49,7 +49,7 @@ class WalletPaymentKafkaAdapterTest {
 		when(objectMapper.writeValueAsString(payment)).thenReturn("payment-json");
 		when(objectMapper.readValue("reply-json", WalletPaymentKafkaReply.class)).thenReturn(kafkaReply);
 		RequestReplyFuture<Long, String, String> replyFuture = new RequestReplyFuture<>();
-		replyFuture.complete(new ConsumerRecord<>("topic-wallet-response", 0, 1L, 10L, "reply-json"));
+		replyFuture.complete(new ConsumerRecord<>("topic-response", 0, 1L, 10L, "reply-json"));
 		when(replyingKafkaTemplate.sendAndReceive(any(ProducerRecord.class), eq(REPLY_TIMEOUT)))
 				.thenReturn(replyFuture);
 

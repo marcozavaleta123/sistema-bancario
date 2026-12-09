@@ -45,7 +45,7 @@ class MobileWalletKafkaAdapterTest {
 				.build();
 		RequestReplyFuture<Long, String, String> replyFuture = new RequestReplyFuture<>();
 		replyFuture.complete(new ConsumerRecord<>(
-				"topic-wallet-response", 0, 1L, 10L,
+				"topic-response", 0, 1L, 10L,
 				"{\"registered\":true,\"message\":\"La billetera se registró correctamente\"}"));
 		when(replyingKafkaTemplate.sendAndReceive(any(ProducerRecord.class), eq(REPLY_TIMEOUT)))
 				.thenReturn(replyFuture);

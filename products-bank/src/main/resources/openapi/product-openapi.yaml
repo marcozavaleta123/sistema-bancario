@@ -15,6 +15,8 @@ tags:
     description: Operaciones de productos bancarios activos
   - name: Credit Cards
     description: Operaciones de tarjetas de crédito
+  - name: Debit Cards
+    description: Operaciones de tarjetas de débito
   - name: Mobile Wallet Yanki
     description: Operaciones relacionadas al monedero móvil
 
@@ -170,6 +172,56 @@ paths:
               schema:
                 $ref: "#/components/schemas/MessageResponse"
 
+  /debit-cards:
+    post:
+      tags:
+        - Debit Cards
+      summary: Registrar una tarjeta de débito para una cuenta
+      operationId: createDebitCard
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DebitCardRequest"
+      responses:
+        "201":
+          description: Tarjeta de débito registrada
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+        "409":
+          description: La cuenta ya tiene una tarjeta de débito asociada
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+        "404":
+          description: No se encontró la cuenta indicada
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+        "500":
+          description: No se pudo registrar la tarjeta de débito
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+        "503":
+          description: No fue posible comunicarse con Kafka
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+        "504":
+          description: No se recibió confirmación del registro dentro del tiempo esperado
+          content:
+            application/json:
+              schema:
+               $ref: "#/components/schemas/MessageResponse"
+
   /credit-cards/consumers:
     post:
       tags:
@@ -285,11 +337,15 @@ components:
       required:
         - numberDocumentClient
         - amountCredits
+        - dateEnd
       properties:
         numberDocumentClient:
           type: string
         amountCredits:
           type: number
+        dateEnd:
+          type: string
+          format: date
 
     PaymentActiveProductRequest:
       type: object
@@ -306,7 +362,6 @@ components:
       type: object
       required:
         - accountType
-        - accountNumber
         - numberDocumentClient
         - maintenanceFee
         - maximumMonthlyMovements
@@ -318,8 +373,6 @@ components:
             - A: Ahorro
             - C: Cuenta Corriente
             - P: Plazo Fijo
-        accountNumber:
-          type: string
         numberDocumentClient:
           type: string
         maintenanceFee:
@@ -408,6 +461,17 @@ components:
           type: string
         limitCreditCard:
           type: number
+
+    DebitCardRequest:
+      type: object
+      required:
+        - numberDocumentClient
+        - accountNumber
+      properties:
+        numberDocumentClient:
+          type: string
+        accountNumber:
+          type: string
 
     ConsumeCreditCardRequest:
       type: object

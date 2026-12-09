@@ -26,6 +26,7 @@ public class PassiveProductDocument {
 	private TypePassiveProductEnum accountType;
     private String accountNumber;
     private String numberDocumentClient;
+    private String numberDebitCard;
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
     private BigDecimal balance;

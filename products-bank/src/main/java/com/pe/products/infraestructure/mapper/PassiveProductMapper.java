@@ -8,6 +8,7 @@ import com.pe.products.domain.enums.TypePassiveProductEnum;
 import com.pe.products.domain.model.PassiveProduct;
 import com.pe.products.domain.model.Person;
 import com.pe.products.infraestructure.persistence.document.PassiveProductDocument;
+import com.pe.products.infraestructure.util.RandomUtil;
 
 public class PassiveProductMapper {
 	
@@ -17,6 +18,7 @@ public class PassiveProductMapper {
 				.accountType(document.getAccountType().getValue())
 				.accountNumber(document.getAccountNumber())
 				.numberDocumentClient(document.getNumberDocumentClient())
+				.numberDebitCard(document.getNumberDebitCard())
 				.maintenanceFee(document.getMaintenanceFee())
 				.maximumMonthlyMovements(document.getMaximumMonthlyMovements())
 				.balance(document.getBalance())
@@ -33,8 +35,9 @@ public class PassiveProductMapper {
 		return PassiveProductDocument.builder()
 				.clientType(passiveProduct.getClientType())
 				.accountType(TypePassiveProductEnum.fromCode(passiveProduct.getAccountType()))
-				.accountNumber(passiveProduct.getAccountNumber())
+				.accountNumber(RandomUtil.generateAccountNumber())
 				.numberDocumentClient(passiveProduct.getNumberDocumentClient())
+				.numberDebitCard(passiveProduct.getNumberDebitCard())
 				.maintenanceFee(passiveProduct.getMaintenanceFee())
 				.maximumMonthlyMovements(passiveProduct.getMaximumMonthlyMovements())
 				.balance(passiveProduct.getBalance())
@@ -49,7 +52,6 @@ public class PassiveProductMapper {
 	public static PassiveProduct requestToPassiveProduct(PassiveProductRequest request) {
 		return PassiveProduct.builder()
 				.accountType(request.getAccountType())
-				.accountNumber(request.getAccountNumber())
 				.numberDocumentClient(request.getNumberDocumentClient())
 				.maintenanceFee(request.getMaintenanceFee())
 				.maximumMonthlyMovements(request.getMaximumMonthlyMovements())

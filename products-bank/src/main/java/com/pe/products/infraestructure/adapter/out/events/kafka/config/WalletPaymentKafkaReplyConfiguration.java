@@ -59,7 +59,7 @@ public class WalletPaymentKafkaReplyConfiguration {
 	ConcurrentMessageListenerContainer<Long, String> walletPaymentReplyContainer(
 			@Qualifier("walletPaymentReplyContainerFactory")
 			ConcurrentKafkaListenerContainerFactory<Long, String> containerFactory,
-			@Value("${app.kafka.topics.wallet-response}") String replyTopic,
+			@Value("${app.kafka.topics.response}") String replyTopic,
 			@Value("${spring.kafka.listener.auto-startup:true}") boolean autoStartup) {
 		ConcurrentMessageListenerContainer<Long, String> container = containerFactory.createContainer(replyTopic);
 		container.getContainerProperties().setGroupId("wallet-replies-" + UUID.randomUUID());
@@ -84,7 +84,7 @@ public class WalletPaymentKafkaReplyConfiguration {
 
 	@Bean
 	NewTopic walletPaymentReplyTopic(
-			@Value("${app.kafka.topics.wallet-response}") String replyTopic) {
+			@Value("${app.kafka.topics.response}") String replyTopic) {
 		return TopicBuilder.name(replyTopic)
 				.partitions(1)
 				.replicas(1)
