@@ -12,6 +12,7 @@ import com.pe.products.domain.port.in.PaymentActiveProductUseCase;
 import com.pe.products.domain.port.out.PaymentActiveProductRepositoryOutPort;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Service
@@ -27,6 +28,11 @@ public class PaymentActiveProductService implements PaymentActiveProductUseCase 
 				.switchIfEmpty(Mono.error(new AppException("No se encontró un crédito activo con el código: " + paymentActiveProduct.getCodeCredit())))
 				.flatMap(activeProduct -> savePaymentAmount(paymentActiveProduct, activeProduct))
 				.map(savedPayment -> "Se procesó el pago del crédito con código: " + savedPayment.getCodeCredit());
+	}
+
+	@Override
+	public Flux<PaymentActiveProduct> findByCodeCredit(String codeCredit) {
+		return paymentActiveProductRepositoryOutPort.findByCodeCredit(codeCredit);
 	}
 	
 	private Mono<PaymentActiveProduct> savePaymentAmount(PaymentActiveProduct paymentActiveProduct, ActiveProduct activeProduct) {

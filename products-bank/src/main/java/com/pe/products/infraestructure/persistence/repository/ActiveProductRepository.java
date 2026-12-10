@@ -15,6 +15,8 @@ public interface ActiveProductRepository extends ReactiveMongoRepository<ActiveP
 	
 	Mono<ActiveProductDocument> findByCodeCredit(String codeCredit);
 	
+	Flux<ActiveProductDocument> findByNumberDocumentClient(String numberDocumentClient);
+
 	Flux<ActiveProductDocument> findByNumberDocumentClientAndCreditType(String numberDocumentClient, String creditType);
 	
 	@Query("{ 'codeCredit': ?0 }")

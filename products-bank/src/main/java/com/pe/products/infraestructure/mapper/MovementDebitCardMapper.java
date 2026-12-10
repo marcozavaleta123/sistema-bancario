@@ -1,5 +1,6 @@
 package com.pe.products.infraestructure.mapper;
 
+import com.pe.products.api.dto.MovementDebitCardResponse;
 import com.pe.products.api.dto.MovementDebitCardRequest;
 import com.pe.products.domain.model.MovementDebitCard;
 import com.pe.products.infraestructure.adapter.in.events.kafka.dto.MovementDebitCardKafkaEvent;
@@ -49,6 +50,16 @@ public class MovementDebitCardMapper {
 				.typeMovement(document.getTypeMovement())
 				.amount(document.getAmount())
 				.description(document.getDescription())
+				.movementDate(document.getMovementDate())
 				.build();
+	}
+
+	public static MovementDebitCardResponse movementToResponse(MovementDebitCard movement) {
+		return new MovementDebitCardResponse()
+				.numberDebitCard(movement.getNumberDebitCard())
+				.typeMovement(movement.getTypeMovement())
+				.amount(movement.getAmount())
+				.description(movement.getDescription())
+				.movementDate(movement.getMovementDate());
 	}
 }

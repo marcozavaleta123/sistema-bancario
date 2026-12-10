@@ -9,6 +9,7 @@ import com.pe.products.infraestructure.persistence.document.PaymentActiveProduct
 import com.pe.products.infraestructure.persistence.repository.PaymentActiveProductRepository;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Repository
@@ -22,6 +23,12 @@ public class PaymentActiveProductAdapter implements PaymentActiveProductReposito
 		PaymentActiveProductDocument document = PaymentActiveProductMapper.paymentToDocument(payment);
 		return paymentActiveProductRepository.save(document)
 				.map(PaymentActiveProductMapper :: documentToPayment);
+	}
+
+	@Override
+	public Flux<PaymentActiveProduct> findByCodeCredit(String codeCredit) {
+		return paymentActiveProductRepository.findByCodeCredit(codeCredit)
+				.map(PaymentActiveProductMapper::documentToPayment);
 	}
 
 }

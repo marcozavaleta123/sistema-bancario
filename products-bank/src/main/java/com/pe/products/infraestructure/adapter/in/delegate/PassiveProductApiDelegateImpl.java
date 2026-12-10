@@ -10,12 +10,13 @@ import org.springframework.web.server.ServerWebExchange;
 import com.pe.products.api.PassiveProductsApiDelegate;
 import com.pe.products.api.dto.MessageResponse;
 import com.pe.products.api.dto.MovementPassiveProductRequest;
-import com.pe.products.api.dto.MovementPassiveProductResponseListInner;
 import com.pe.products.api.dto.PassiveProductRequest;
+import com.pe.products.api.dto.PassiveProductMovementsResponse;
+import com.pe.products.api.dto.PassiveProductResponse;
 import com.pe.products.api.dto.TransferPassiveProductRequest;
-import com.pe.products.application.service.MovementPassiveProductService;
-import com.pe.products.application.service.PassiveProductService;
 import com.pe.products.domain.model.PassiveProduct;
+import com.pe.products.domain.port.in.MovementPassiveProductUseCase;
+import com.pe.products.domain.port.in.PassiveProductUseCase;
 import com.pe.products.domain.port.in.TransferPassiveProductUseCase;
 import com.pe.products.infraestructure.mapper.MovementPassiveMapper;
 import com.pe.products.infraestructure.mapper.PassiveProductMapper;
@@ -29,8 +30,8 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate {
 
-	private final PassiveProductService passiveProductService;
-	private final MovementPassiveProductService movementPassiveProductService;
+	private final PassiveProductUseCase passiveProductUseCase;
+	private final MovementPassiveProductUseCase movementPassiveProductUseCase;
 	private final TransferPassiveProductUseCase transferPassiveProductUseCase;
 	
 	@Override
@@ -38,13 +39,22 @@ public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate
 	        ServerWebExchange exchange) {
 		 return passiveProductRequest.flatMap(request -> createPassiveProductInternal(request));
 	}
+
+	@Override
+	public Mono<ResponseEntity<Flux<PassiveProductResponse>>> getPassiveProduct(
+			String numberDocumentClient, ServerWebExchange exchange) {
+		Flux<PassiveProductResponse> products = passiveProductUseCase
+				.findByNumberDocumentClient(numberDocumentClient)
+				.map(PassiveProductMapper::passiveToResponse);
+		return Mono.just(ResponseEntity.ok(products));
+	}
 	
 	@Override
 	public Mono<ResponseEntity<MessageResponse>> createPassiveMovement(Mono<MovementPassiveProductRequest> movementPassiveProductRequest,
 	        ServerWebExchange exchange) {
 		return movementPassiveProductRequest
 				.map(MovementPassiveMapper::requestToPassiveMovement)
-				.flatMap(movementPassiveProductService::createMovement)
+				.flatMap(movementPassiveProductUseCase::createMovement)
 				.map(message -> new MessageResponse().message(message))
 				.map(ResponseEntity::ok);
 		
@@ -61,27 +71,26 @@ public class PassiveProductApiDelegateImpl implements PassiveProductsApiDelegate
 	}
 	
 	@Override
-	public Mono<ResponseEntity<Flux<MovementPassiveProductResponseListInner>>> getMovementsByAccountNumber(String accountNumber,
+	public Mono<ResponseEntity<PassiveProductMovementsResponse>> getMovementsByAccountNumber(String accountNumber,
 	        LocalDateTime startDate,
 	        LocalDateTime endDate,
 	        ServerWebExchange exchange) {
-		Flux<MovementPassiveProductResponseListInner> movements = movementPassiveProductService
-				.getMovementsByAccountNumber(accountNumber, startDate, endDate)
-				.map(movement -> new MovementPassiveProductResponseListInner()
-						.accountNumber(movement.getAccountNumber())
-						.typeMovement(movement.getTypeMovement())
-						.amount(movement.getAmount())
-						.previousBalance(movement.getPreviousBalance())
-						.newBalance(movement.getNewBalance())
-						.dateRegister(movement.getDateRegister()));
-		return Mono.just(ResponseEntity.ok(movements));
+		return passiveProductUseCase.findByAccountNumber(accountNumber)
+				.flatMap(passiveProduct -> movementPassiveProductUseCase.getMovementsByAccountNumber(accountNumber, startDate, endDate)
+						.map(MovementPassiveMapper::movementToResponse)
+						.collectList()
+						.map(movements -> new PassiveProductMovementsResponse()
+								.passiveProduct(PassiveProductMapper.passiveToResponse(passiveProduct))
+								.movements(movements))
+						.map(ResponseEntity::ok))
+				.switchIfEmpty(Mono.just(ResponseEntity.<PassiveProductMovementsResponse>notFound().build()));
 	}
 	
 	private Mono<ResponseEntity<MessageResponse>> createPassiveProductInternal(
 			PassiveProductRequest request) {
 		PassiveProduct passiveProduct = PassiveProductMapper.requestToPassiveProduct(request);
 
-	    return passiveProductService.create(passiveProduct)
+	    return passiveProductUseCase.create(passiveProduct)
 	    		.map(message -> new MessageResponse().message(message))
 	            .map(ResponseEntity::ok);
 	}

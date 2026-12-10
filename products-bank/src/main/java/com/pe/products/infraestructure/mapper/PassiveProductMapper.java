@@ -3,7 +3,9 @@ package com.pe.products.infraestructure.mapper;
 import java.util.List;
 
 import com.pe.products.api.dto.PassiveProductRequest;
+import com.pe.products.api.dto.PassiveProductResponse;
 import com.pe.products.api.dto.PersonRequest;
+import com.pe.products.domain.enums.TypeClientEnum;
 import com.pe.products.domain.enums.TypePassiveProductEnum;
 import com.pe.products.domain.model.PassiveProduct;
 import com.pe.products.domain.model.Person;
@@ -27,6 +29,7 @@ public class PassiveProductMapper {
 				.comissionTransactions(document.getComissionTransactions())
 				.holders(document.getHolders())
 				.signatories(document.getSignatories())
+				.dateRegister(document.getDateRegister())
 				.build();
     }
 	
@@ -40,7 +43,7 @@ public class PassiveProductMapper {
 				.numberDebitCard(passiveProduct.getNumberDebitCard())
 				.maintenanceFee(passiveProduct.getMaintenanceFee())
 				.maximumMonthlyMovements(passiveProduct.getMaximumMonthlyMovements())
-				.balance(passiveProduct.getBalance())
+				//.balance(passiveProduct.getBalance())
 				.minimumAmount(passiveProduct.getMinimumAmount())
 				.maxCommissionFreeTransactions(passiveProduct.getMaxCommissionFreeTransactions())
 				.comissionTransactions(passiveProduct.getComissionTransactions())
@@ -62,6 +65,16 @@ public class PassiveProductMapper {
 				.signatories(toPerson(request.getSignatories()))
 				.build();
     }
+
+	public static PassiveProductResponse passiveToResponse(PassiveProduct passiveProduct) {
+		return new PassiveProductResponse()
+				.clientType(TypeClientEnum.fromCode(passiveProduct.getClientType()).getValue())
+				.accountType(passiveProduct.getAccountType())
+				.accountNumber(passiveProduct.getAccountNumber())
+				.numberDocumentClient(passiveProduct.getNumberDocumentClient())
+				.numberDebitCard(passiveProduct.getNumberDebitCard())
+				.balance(passiveProduct.getBalance());
+	}
 
 	private static List<Person> toPerson(List<PersonRequest> people) {
 		return people.stream()

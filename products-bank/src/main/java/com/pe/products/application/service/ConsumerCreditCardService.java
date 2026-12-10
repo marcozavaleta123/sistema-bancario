@@ -12,6 +12,7 @@ import com.pe.products.domain.port.in.CreditCardUseCase;
 import com.pe.products.domain.port.out.ConsumerCreditCardRepositoryOutPort;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Service
@@ -27,6 +28,11 @@ public class ConsumerCreditCardService implements ConsumerCreditCardUseCase {
 				.switchIfEmpty(Mono.error(new AppException("El número de la tarjeta de crédito : " + consumer.getNumberCreditCard() + " no es válido")))
 				.flatMap(creditCard -> consumerCreditCard(creditCard, consumer))
 				.map(response -> "Se procesó el consumo de la tarjeta de crédito correctamente");
+	}
+
+	@Override
+	public Flux<ConsumerCreditCard> findLastTenByNumberCreditCard(String numberCreditCard) {
+		return consumerRepositoryOutPort.findLastTenByNumberCreditCard(numberCreditCard);
 	}
 	
 	private Mono<ConsumerCreditCard> consumerCreditCard(CreditCard creditCard, ConsumerCreditCard consumer) {

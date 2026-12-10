@@ -8,6 +8,7 @@ import com.pe.products.infraestructure.mapper.MovementDebitCardMapper;
 import com.pe.products.infraestructure.persistence.repository.MovementDebitCardRepository;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Repository
@@ -19,6 +20,13 @@ public class MovementDebitCardRepositoryAdapter implements MovementDebitCardRepo
 	@Override
 	public Mono<MovementDebitCard> save(MovementDebitCard movement) {
 		return movementDebitCardRepository.save(MovementDebitCardMapper.movementToDocument(movement))
+				.map(MovementDebitCardMapper::documentToMovement);
+	}
+
+	@Override
+	public Flux<MovementDebitCard> findLastTenByNumberDebitCard(String numberDebitCard) {
+		return movementDebitCardRepository
+				.findTop10ByNumberDebitCardOrderByMovementDateDesc(numberDebitCard)
 				.map(MovementDebitCardMapper::documentToMovement);
 	}
 }

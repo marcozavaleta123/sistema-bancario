@@ -9,6 +9,6 @@ public interface ConsumerCreditCardRepositoryOutPort {
 	
 	Mono<ConsumerCreditCard> save(ConsumerCreditCard consumerCreditCard);
 	
-	Flux<ConsumerCreditCard> findByNumberCreditCard(String numberCreditCard);
+	Flux<ConsumerCreditCard> findLastTenByNumberCreditCard(String numberCreditCard);
 
 }

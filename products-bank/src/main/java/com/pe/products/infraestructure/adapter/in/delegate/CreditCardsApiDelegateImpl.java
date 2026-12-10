@@ -1,11 +1,8 @@
 package com.pe.products.infraestructure.adapter.in.delegate;
 
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Component;
-import org.springframework.web.server.ServerWebExchange;
-
 import com.pe.products.api.CreditCardsApiDelegate;
 import com.pe.products.api.dto.ConsumeCreditCardRequest;
+import com.pe.products.api.dto.ConsumerCreditCardResponse;
 import com.pe.products.api.dto.CreditCardRequest;
 import com.pe.products.api.dto.MessageResponse;
 import com.pe.products.domain.model.ConsumerCreditCard;
@@ -16,6 +13,11 @@ import com.pe.products.infraestructure.mapper.ConsumerCreditCardMapper;
 import com.pe.products.infraestructure.mapper.CreditCardMapper;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ServerWebExchange;
+
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
@@ -33,6 +35,15 @@ public class CreditCardsApiDelegateImpl implements CreditCardsApiDelegate {
 	public Mono<ResponseEntity<MessageResponse>> consumeCreditCard(Mono<ConsumeCreditCardRequest> consumeCreditCardRequest,
 	        ServerWebExchange exchange) {
 		return consumeCreditCardRequest.flatMap(request -> createConsumerCreditCardInternal(request));
+	}
+
+	@Override
+	public Mono<ResponseEntity<Flux<ConsumerCreditCardResponse>>> getLastTenConsumerCreditCardMovements(
+			String numberCreditCard, ServerWebExchange exchange) {
+		Flux<ConsumerCreditCardResponse> consumers = consumerCreditCardUseCase
+				.findLastTenByNumberCreditCard(numberCreditCard)
+				.map(ConsumerCreditCardMapper::consumerToResponse);
+		return Mono.just(ResponseEntity.ok(consumers));
 	}
 	
 	private Mono<ResponseEntity<MessageResponse>> createCreditCardInternal(

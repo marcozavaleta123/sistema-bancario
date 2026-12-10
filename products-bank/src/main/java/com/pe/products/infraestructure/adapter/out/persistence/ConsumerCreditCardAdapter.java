@@ -19,8 +19,8 @@ public class ConsumerCreditCardAdapter implements ConsumerCreditCardRepositoryOu
 	private final ConsumerCreditCardRepository consumerCreditCardRepository;
 
 	@Override
-	public Flux<ConsumerCreditCard> findByNumberCreditCard(String numberCreditCard) {
-		return consumerCreditCardRepository.findByNumberCreditCard(numberCreditCard)
+	public Flux<ConsumerCreditCard> findLastTenByNumberCreditCard(String numberCreditCard) {
+		return consumerCreditCardRepository.findTop10ByNumberCreditCardOrderByConsumerDateDesc(numberCreditCard)
 				.map(ConsumerCreditCardMapper :: documentToConsumer);
 	}
 

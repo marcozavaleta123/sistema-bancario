@@ -1,6 +1,7 @@
 package com.pe.products.infraestructure.mapper;
 
 import com.pe.products.api.dto.ConsumeCreditCardRequest;
+import com.pe.products.api.dto.ConsumerCreditCardResponse;
 import com.pe.products.domain.model.ConsumerCreditCard;
 import com.pe.products.infraestructure.persistence.document.ConsumerCreditCardDocument;
 
@@ -29,6 +30,14 @@ public class ConsumerCreditCardMapper {
 				.amount(request.getAmount())
 				.description(request.getDescription())
 				.build();
+    }
+
+	public static ConsumerCreditCardResponse consumerToResponse(ConsumerCreditCard consumer) {
+		return new ConsumerCreditCardResponse()
+				.numberCreditCard(consumer.getNumberCreditCard())
+				.amount(consumer.getAmount())
+				.description(consumer.getDescription())
+				.consumerDate(consumer.getConsumerDate());
     }
 
 }

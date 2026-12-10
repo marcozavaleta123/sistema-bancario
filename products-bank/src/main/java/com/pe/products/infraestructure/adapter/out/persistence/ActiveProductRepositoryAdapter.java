@@ -39,6 +39,12 @@ public class ActiveProductRepositoryAdapter implements ActiveProductRepositoryOu
 	}
 
 	@Override
+	public Flux<ActiveProduct> findByNumberDocumentClient(String numberDocumentClient) {
+		return activeProductRepository.findByNumberDocumentClient(numberDocumentClient)
+				.map(ActiveProductMapper::documentToActive);
+	}
+
+	@Override
 	public Mono<Long> updateAmountPaidByCodeCredit(String codeCredit, BigDecimal amountPaid) {
 		return activeProductRepository.updateAmountPaidByCodeCredit(codeCredit, amountPaid);
 	}

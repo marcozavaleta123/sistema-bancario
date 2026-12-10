@@ -41,6 +41,27 @@ paths:
               schema:
                 $ref: "#/components/schemas/MessageResponse"
 
+    get:
+      tags:
+        - Passive Products
+      summary: Listar los productos bancarios pasivos de un cliente
+      operationId: getPassiveProduct
+      parameters:
+        - name: numberDocumentClient
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Productos pasivos asociados al cliente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PassiveProductResponse"
+
   /passive-products/movements:
     post:
       tags:
@@ -86,11 +107,17 @@ paths:
             format: date-time
       responses:
         "200":
-          description: Lista de movimientos bancarios
+          description: Producto pasivo y sus movimientos en el rango solicitado
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/MovementPassiveProductResponseList"
+                $ref: "#/components/schemas/PassiveProductMovementsResponse"
+        "404":
+          description: No se encontró la cuenta bancaria
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
 
   /passive-products/transfers:
     post:
@@ -113,6 +140,26 @@ paths:
                 $ref: "#/components/schemas/MessageResponse"
 
   /active-products:
+    get:
+      tags:
+        - Active Products
+      summary: Listar los créditos activos de un cliente
+      operationId: getActiveProducts
+      parameters:
+        - name: numberDocumentClient
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Créditos activos asociados al cliente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActiveProductResponse"
     post:
       tags:
         - Active Products
@@ -133,6 +180,26 @@ paths:
                 $ref: "#/components/schemas/MessageResponse"
 
   /active-products/payments:
+    get:
+      tags:
+        - Active Products
+      summary: Listar créditos activos y sus pagos por cliente
+      operationId: getActiveProductPayments
+      parameters:
+        - name: numberDocumentClient
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Créditos activos con sus pagos asociados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActiveProductPaymentsResponse"
     post:
       tags:
         - Active Products
@@ -223,6 +290,26 @@ paths:
                $ref: "#/components/schemas/MessageResponse"
 
   /debit-cards/movements:
+    get:
+      tags:
+        - Debit Cards
+      summary: Listar los últimos 10 movimientos de una tarjeta de débito
+      operationId: getLastTenDebitCardMovements
+      parameters:
+        - name: numberDebitCard
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Últimos movimientos registrados para la tarjeta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MovementDebitCardResponse"
     post:
       tags:
         - Debit Cards
@@ -261,6 +348,26 @@ paths:
                 $ref: "#/components/schemas/MessageResponse"
 
   /credit-cards/consumers:
+    get:
+      tags:
+        - Credit Cards
+      summary: Listar los últimos 10 consumos de una tarjeta de crédito
+      operationId: getLastTenConsumerCreditCardMovements
+      parameters:
+        - name: numberCreditCard
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Últimos consumos registrados para la tarjeta
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ConsumerCreditCardResponse"
     post:
       tags:
         - Credit Cards
@@ -385,6 +492,61 @@ components:
           type: string
           format: date
 
+    ActiveProductResponse:
+      type: object
+      required:
+        - numberDocumentClient
+        - codeCredit
+        - creditType
+        - amountCredits
+        - amountPaid
+        - dateEnd
+      properties:
+        numberDocumentClient:
+          type: string
+        codeCredit:
+          type: string
+        creditType:
+          type: string
+        amountCredits:
+          type: number
+        amountPaid:
+          type: number
+        dateEnd:
+          type: string
+          format: date
+
+    ActiveProductPaymentsResponse:
+      type: object
+      required:
+        - activeProduct
+        - paymentActiveProducts
+      properties:
+        activeProduct:
+          $ref: "#/components/schemas/ActiveProductResponse"
+        paymentActiveProducts:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaymentActiveProductResponse"
+
+    PaymentActiveProductResponse:
+      type: object
+      required:
+        - codeCredit
+        - amountPaid
+        - remainingBalance
+        - datePayment
+      properties:
+        codeCredit:
+          type: string
+        amountPaid:
+          type: number
+        remainingBalance:
+          type: number
+        datePayment:
+          type: string
+          format: date-time
+
     PaymentActiveProductRequest:
       type: object
       required:
@@ -456,6 +618,33 @@ components:
         amount:
           type: number
 
+    PassiveProductResponse:
+      type: object
+      properties:
+        clientType:
+          type: string
+        accountType:
+          type: string
+        accountNumber:
+          type: string
+        numberDocumentClient:
+          type: string
+        numberDebitCard:
+          type: string
+        balance:
+          type: number
+
+    PassiveProductMovementsResponse:
+      type: object
+      required:
+        - passiveProduct
+        - movements
+      properties:
+        passiveProduct:
+          $ref: "#/components/schemas/PassiveProductResponse"
+        movements:
+          $ref: "#/components/schemas/MovementPassiveProductResponseList"
+
     MovementPassiveProductResponseList:
       type: array
       items:
@@ -525,6 +714,26 @@ components:
         description:
           type: string
 
+    MovementDebitCardResponse:
+      type: object
+      required:
+        - numberDebitCard
+        - typeMovement
+        - amount
+        - description
+      properties:
+        numberDebitCard:
+          type: string
+        typeMovement:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        movementDate:
+          type: string
+          format: date-time
+
     ConsumeCreditCardRequest:
       type: object
       required:
@@ -537,6 +746,23 @@ components:
           type: number
         description:
           type: string
+
+    ConsumerCreditCardResponse:
+      type: object
+      required:
+        - numberCreditCard
+        - amount
+        - consumerDate
+      properties:
+        numberCreditCard:
+          type: string
+        amount:
+          type: number
+        description:
+          type: string
+        consumerDate:
+          type: string
+          format: date-time
 
     WalletRequest:
       type: object

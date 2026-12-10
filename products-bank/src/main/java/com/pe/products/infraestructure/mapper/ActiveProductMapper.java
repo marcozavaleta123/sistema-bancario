@@ -1,6 +1,8 @@
 package com.pe.products.infraestructure.mapper;
 
 import com.pe.products.api.dto.ActiveProductRequest;
+import com.pe.products.api.dto.ActiveProductResponse;
+import com.pe.products.domain.enums.TypeClientEnum;
 import com.pe.products.domain.model.ActiveProduct;
 import com.pe.products.infraestructure.persistence.document.ActiveProductDocument;
 import com.pe.products.infraestructure.util.RandomUtil;
@@ -35,5 +37,15 @@ public class ActiveProductMapper {
 				.dateEnd(request.getDateEnd())
 				.build();
     }
+
+	public static ActiveProductResponse activeToResponse(ActiveProduct activeProduct) {
+		return new ActiveProductResponse()
+				.numberDocumentClient(activeProduct.getNumberDocumentClient())
+				.codeCredit(activeProduct.getCodeCredit())
+				.creditType(TypeClientEnum.fromCode(activeProduct.getCreditType()).getValue())
+				.amountCredits(activeProduct.getAmountCredits())
+				.amountPaid(activeProduct.getAmountPaid())
+				.dateEnd(activeProduct.getDateEnd());
+	}
 
 }

@@ -1,6 +1,7 @@
 package com.pe.products.infraestructure.persistence.document;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.annotation.Id;
@@ -29,11 +30,16 @@ public class PassiveProductDocument {
     private String numberDebitCard;
     private BigDecimal maintenanceFee;
     private Integer maximumMonthlyMovements;
-    private BigDecimal balance;
     private BigDecimal minimumAmount;
     private int maxCommissionFreeTransactions;
     private BigDecimal comissionTransactions;
     private List<Person> holders;
     private List<Person> signatories;
+    
+    @Builder.Default
+    private BigDecimal balance = BigDecimal.ZERO;
+    
+    @Builder.Default
+    private LocalDateTime dateRegister = LocalDateTime.now();
 
 }

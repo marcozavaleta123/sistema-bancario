@@ -8,6 +8,6 @@ import reactor.core.publisher.Flux;
 
 public interface ConsumerCreditCardRepository extends ReactiveMongoRepository<ConsumerCreditCardDocument, String> {
 	
-	Flux<ConsumerCreditCardDocument> findByNumberCreditCard(String numberCreditCard);
+	Flux<ConsumerCreditCardDocument> findTop10ByNumberCreditCardOrderByConsumerDateDesc(String numberCreditCard);
 
 }

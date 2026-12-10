@@ -2,6 +2,7 @@ package com.pe.products.domain.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -18,5 +19,6 @@ public class ActiveProduct {
 	private BigDecimal amountCredits;
 	private BigDecimal amountPaid;
 	private LocalDate dateEnd;
+	private LocalDateTime dateRegister;
 
 }

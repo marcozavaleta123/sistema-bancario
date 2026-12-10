@@ -8,11 +8,14 @@ import org.springframework.data.mongodb.repository.Update;
 
 import com.pe.products.infraestructure.persistence.document.PassiveProductDocument;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 public interface PassiveProductRepository extends ReactiveMongoRepository<PassiveProductDocument, String> {
 	
 	Mono<PassiveProductDocument> findByAccountNumber(String accountNumber);
+
+	Flux<PassiveProductDocument> findByNumberDocumentClient(String numberDocumentClient);
 
 	Mono<PassiveProductDocument> findByAccountNumberAndNumberDocumentClient(String accountNumber, String numberDocumentClient);
 	

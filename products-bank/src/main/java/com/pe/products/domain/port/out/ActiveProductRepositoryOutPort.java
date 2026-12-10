@@ -12,6 +12,8 @@ public interface ActiveProductRepositoryOutPort {
 	Mono<ActiveProduct> save(ActiveProduct activeProduct);
 	
 	Mono<ActiveProduct> findByCodeCredit(String codeCredit);
+
+	Flux<ActiveProduct> findByNumberDocumentClient(String numberDocumentClient);
 	
 	Flux<ActiveProduct> findByNumberDocumentClientAndCreditType(String numberDocumentClient, String creditType);
 	

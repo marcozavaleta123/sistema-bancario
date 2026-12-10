@@ -1,6 +1,7 @@
 package com.pe.products.domain.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -15,4 +16,5 @@ public class MovementDebitCard {
 	private String typeMovement;
 	private BigDecimal amount;
 	private String description;
+	private LocalDateTime movementDate;
 }

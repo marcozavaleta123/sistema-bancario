@@ -6,6 +6,8 @@ import org.springframework.web.server.ServerWebExchange;
 
 import com.pe.products.api.ActiveProductsApiDelegate;
 import com.pe.products.api.dto.ActiveProductRequest;
+import com.pe.products.api.dto.ActiveProductPaymentsResponse;
+import com.pe.products.api.dto.ActiveProductResponse;
 import com.pe.products.api.dto.MessageResponse;
 import com.pe.products.api.dto.PaymentActiveProductRequest;
 import com.pe.products.domain.model.ActiveProduct;
@@ -16,6 +18,7 @@ import com.pe.products.infraestructure.mapper.ActiveProductMapper;
 import com.pe.products.infraestructure.mapper.PaymentActiveProductMapper;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
@@ -24,6 +27,29 @@ public class ActiveProductApiDelegateImpl implements ActiveProductsApiDelegate {
 	
 	private final ActiveProductUseCase activeProductUseCase;
 	private final PaymentActiveProductUseCase paymentActiveProductUseCase;
+
+	@Override
+	public Mono<ResponseEntity<Flux<ActiveProductResponse>>> getActiveProducts(
+			String numberDocumentClient, ServerWebExchange exchange) {
+		Flux<ActiveProductResponse> products = activeProductUseCase.findByNumberDocumentClient(numberDocumentClient)
+				.map(ActiveProductMapper::activeToResponse);
+		return Mono.just(ResponseEntity.ok(products));
+	}
+
+	@Override
+	public Mono<ResponseEntity<Flux<ActiveProductPaymentsResponse>>> getActiveProductPayments(
+			String numberDocumentClient, ServerWebExchange exchange) {
+		Flux<ActiveProductPaymentsResponse> products = activeProductUseCase
+				.findByNumberDocumentClient(numberDocumentClient)
+				.concatMap(activeProduct -> paymentActiveProductUseCase
+						.findByCodeCredit(activeProduct.getCodeCredit())
+						.map(PaymentActiveProductMapper::paymentToResponse)
+						.collectList()
+						.map(payments -> new ActiveProductPaymentsResponse()
+								.activeProduct(ActiveProductMapper.activeToResponse(activeProduct))
+								.paymentActiveProducts(payments)));
+		return Mono.just(ResponseEntity.ok(products));
+	}
 	
 	public Mono<ResponseEntity<MessageResponse>> createActiveProduct(Mono<ActiveProductRequest> activeProductRequest,
 	        ServerWebExchange exchange) {

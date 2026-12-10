@@ -6,6 +6,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
@@ -20,6 +22,7 @@ import com.pe.products.domain.model.MovementDebitCardResult;
 import com.pe.products.domain.port.in.DebitCardUseCase;
 import com.pe.products.domain.port.in.MovementDebitCardUseCase;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 class DebitCardsApiDelegateImplTest {
@@ -96,5 +99,32 @@ class DebitCardsApiDelegateImplTest {
 		assertEquals("R", captor.getValue().getTypeMovement());
 		assertEquals(HttpStatus.CREATED, response.getStatusCode());
 		assertEquals("Movimiento guardado", response.getBody().getMessage());
+	}
+
+	@Test
+	void getLastTenDebitCardMovementsMapsTheFilteredHistory() {
+		DebitCardUseCase debitCardUseCase = mock(DebitCardUseCase.class);
+		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
+		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(debitCardUseCase, movementUseCase);
+		LocalDateTime movementDate = LocalDateTime.of(2025, 1, 2, 3, 4);
+		MovementDebitCard movement = MovementDebitCard.builder()
+				.numberDebitCard("123")
+				.typeMovement("PAGO")
+				.amount(new java.math.BigDecimal("10"))
+				.description("purchase")
+				.movementDate(movementDate)
+				.build();
+		when(movementUseCase.findLastTenByNumberDebitCard("123")).thenReturn(Flux.just(movement));
+
+		var response = delegate.getLastTenDebitCardMovements("123", mock(ServerWebExchange.class)).block();
+		var item = response.getBody().blockFirst();
+
+		verify(movementUseCase).findLastTenByNumberDebitCard("123");
+		assertEquals(HttpStatus.OK, response.getStatusCode());
+		assertEquals("123", item.getNumberDebitCard());
+		assertEquals("PAGO", item.getTypeMovement());
+		assertEquals(new java.math.BigDecimal("10"), item.getAmount());
+		assertEquals("purchase", item.getDescription());
+		assertEquals(movementDate, item.getMovementDate());
 	}
 }

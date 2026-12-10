@@ -4,11 +4,14 @@ import java.math.BigDecimal;
 
 import com.pe.products.domain.model.ActiveProduct;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 public interface ActiveProductUseCase {
 	
 	Mono<ActiveProduct> findByCodeCredit(String codeCredit);
+
+	Flux<ActiveProduct> findByNumberDocumentClient(String numberDocumentClient);
 	
 	Mono<String> create(ActiveProduct activeProduct);
 	

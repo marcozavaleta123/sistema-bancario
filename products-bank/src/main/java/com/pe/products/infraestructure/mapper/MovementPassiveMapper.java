@@ -1,6 +1,7 @@
 package com.pe.products.infraestructure.mapper;
 
 import com.pe.products.api.dto.MovementPassiveProductRequest;
+import com.pe.products.api.dto.MovementPassiveProductResponseListInner;
 import com.pe.products.domain.enums.TypeMoventPassiveProductEnum;
 import com.pe.products.domain.model.MovementPassiveProduct;
 import com.pe.products.infraestructure.persistence.document.MovementPassiveProductDocument;
@@ -35,5 +36,15 @@ public class MovementPassiveMapper {
                 .amount(request.getAmount())
 				.build();
     }
+
+	public static MovementPassiveProductResponseListInner movementToResponse(MovementPassiveProduct movement) {
+		return new MovementPassiveProductResponseListInner()
+				.accountNumber(movement.getAccountNumber())
+				.typeMovement(movement.getTypeMovement())
+				.amount(movement.getAmount())
+				.previousBalance(movement.getPreviousBalance())
+				.newBalance(movement.getNewBalance())
+				.dateRegister(movement.getDateRegister());
+	}
 
 }

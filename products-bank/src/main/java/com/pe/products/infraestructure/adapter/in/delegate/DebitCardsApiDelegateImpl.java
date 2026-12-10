@@ -9,6 +9,7 @@ import com.pe.products.api.DebitCardsApiDelegate;
 import com.pe.products.api.dto.DebitCardRequest;
 import com.pe.products.api.dto.MessageResponse;
 import com.pe.products.api.dto.MovementDebitCardRequest;
+import com.pe.products.api.dto.MovementDebitCardResponse;
 import com.pe.products.domain.model.DebitCardRegistrationResult;
 import com.pe.products.domain.model.MovementDebitCardResult;
 import com.pe.products.domain.port.in.DebitCardUseCase;
@@ -17,6 +18,7 @@ import com.pe.products.infraestructure.mapper.DebitCardMapper;
 import com.pe.products.infraestructure.mapper.MovementDebitCardMapper;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Component
@@ -42,6 +44,14 @@ public class DebitCardsApiDelegateImpl implements DebitCardsApiDelegate {
 				.map(MovementDebitCardMapper::requestToMovement)
 				.flatMap(movementDebitCardUseCase::publish)
 				.map(this::toMovementResponse);
+	}
+
+	@Override
+	public Mono<ResponseEntity<Flux<MovementDebitCardResponse>>> getLastTenDebitCardMovements(
+			String numberDebitCard, ServerWebExchange exchange) {
+		Flux<MovementDebitCardResponse> movements = movementDebitCardUseCase.findLastTenByNumberDebitCard(numberDebitCard)
+				.map(MovementDebitCardMapper::movementToResponse);
+		return Mono.just(ResponseEntity.ok(movements));
 	}
 
 	private ResponseEntity<MessageResponse> toMovementResponse(MovementDebitCardResult result) {

@@ -13,6 +13,7 @@ import com.pe.products.domain.port.out.ActiveProductRepositoryOutPort;
 import com.pe.products.domain.port.out.ClientBankOutPort;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Service
@@ -37,6 +38,11 @@ public class ActiveProductService implements ActiveProductUseCase {
 	@Override
 	public Mono<ActiveProduct> findByCodeCredit(String codeCredit) {
 		return activeProductRepositoryOutPort.findByCodeCredit(codeCredit);
+	}
+
+	@Override
+	public Flux<ActiveProduct> findByNumberDocumentClient(String numberDocumentClient) {
+		return activeProductRepositoryOutPort.findByNumberDocumentClient(numberDocumentClient);
 	}
 
 	private Mono<Void> validateCreditTypePerson(String numberDocumentClient, String creditType) {

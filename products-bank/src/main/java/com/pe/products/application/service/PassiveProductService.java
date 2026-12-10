@@ -18,6 +18,7 @@ import com.pe.products.domain.port.out.PassiveProductRepositoryOutPort;
 import com.pe.products.infraestructure.adapter.out.external.bank.dto.ClientBankDto;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Service
@@ -87,6 +88,11 @@ public class PassiveProductService implements PassiveProductUseCase {
 	@Override
 	public Mono<PassiveProduct> findByAccountNumber(String accountNumber) {
 		return passiveProductRepositoryOutPort.findByAccountNumber(accountNumber);
+	}
+
+	@Override
+	public Flux<PassiveProduct> findByNumberDocumentClient(String numberDocumentClient) {
+		return passiveProductRepositoryOutPort.findByNumberDocumentClient(numberDocumentClient);
 	}
 
 	@Override

@@ -11,6 +11,7 @@ import com.pe.products.infraestructure.persistence.document.PassiveProductDocume
 import com.pe.products.infraestructure.persistence.repository.PassiveProductRepository;
 
 import lombok.RequiredArgsConstructor;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 @Repository
@@ -33,6 +34,12 @@ public class PassiveProductRepositoryAdapter implements PassiveProductRepository
 	@Override
 	public Mono<PassiveProduct> findByAccountNumber(String accountNumber) {
 		return passiveProductRepository.findByAccountNumber(accountNumber).map(PassiveProductMapper::documentToPassive);
+	}
+
+	@Override
+	public Flux<PassiveProduct> findByNumberDocumentClient(String numberDocumentClient) {
+		return passiveProductRepository.findByNumberDocumentClient(numberDocumentClient)
+				.map(PassiveProductMapper::documentToPassive);
 	}
 
 	@Override

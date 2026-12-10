@@ -1,6 +1,7 @@
 package com.pe.products.domain.model;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import com.pe.products.domain.enums.TypeClientEnum;
@@ -25,13 +26,11 @@ public class PassiveProduct {
     private BigDecimal minimumAmount;
     private int maxCommissionFreeTransactions;
     private BigDecimal comissionTransactions;
-
+    private BigDecimal balance;
     private List<Person> holders;
     private List<Person> signatories;
-        
-    @Builder.Default
-    private BigDecimal balance = BigDecimal.ZERO;
-    
+    private LocalDateTime dateRegister;
+
     public void applyBusinessRules() {
 		switch (TypeClientEnum.fromCode(clientType)) {
 		    case V -> accountType = TypePassiveProductEnum.A.name();

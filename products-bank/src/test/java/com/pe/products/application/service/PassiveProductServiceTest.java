@@ -12,6 +12,7 @@ import com.pe.products.domain.port.in.CreditCardUseCase;
 import com.pe.products.domain.port.out.ClientBankOutPort;
 import com.pe.products.domain.port.out.PassiveProductRepositoryOutPort;
 
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 class PassiveProductServiceTest {
@@ -31,5 +32,23 @@ class PassiveProductServiceTest {
 
 		assertEquals(product, result);
 		verify(repositoryOutPort).findByNumberDebitCard("1234567890123456");
+	}
+
+	@Test
+	void findByNumberDocumentClientDelegatesToRepositoryOutputPort() {
+		PassiveProductRepositoryOutPort repositoryOutPort = mock(PassiveProductRepositoryOutPort.class);
+		PassiveProductService service = new PassiveProductService(
+				repositoryOutPort, mock(ClientBankOutPort.class), mock(CreditCardUseCase.class));
+		PassiveProduct product = PassiveProduct.builder()
+				.numberDocumentClient("123")
+				.accountNumber("456")
+				.build();
+		when(repositoryOutPort.findByNumberDocumentClient("123")).thenReturn(Flux.just(product));
+
+		var result = service.findByNumberDocumentClient("123").collectList().block();
+
+		assertEquals(1, result.size());
+		assertEquals(product, result.get(0));
+		verify(repositoryOutPort).findByNumberDocumentClient("123");
 	}
 }
