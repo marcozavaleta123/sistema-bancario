@@ -90,6 +90,11 @@ public class PassiveProductService implements PassiveProductUseCase {
 	}
 
 	@Override
+	public Mono<PassiveProduct> findByNumberDebitCard(String numberDebitCard) {
+		return passiveProductRepositoryOutPort.findByNumberDebitCard(numberDebitCard);
+	}
+
+	@Override
 	public Mono<Long> updateBalanceByAccountNumber(String accountNumber, BigDecimal balance) {
 		return passiveProductRepositoryOutPort.updateBalanceByAccountNumber(accountNumber, balance);
 	}

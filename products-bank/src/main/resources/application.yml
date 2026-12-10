@@ -29,6 +29,7 @@ app:
     topics:
       pay-wallet: ${KAFKA_PAY_WALLET_TOPIC:topic-pay-wallet}
       debit-card: ${KAFKA_DEBIT_CARD_TOPIC:topic-debit-card}
+      movement-debit-card: ${KAFKA_MOVEMENT_DEBIT_CARD_TOPIC:topic-movement-debit-card}
       response: ${KAFKA_RESPONSE_TOPIC:${KAFKA_WALLET_RESPONSE_TOPIC:${KAFKA_PAY_WALLET_RESPONSE_TOPIC:topic-response}}}
     request-reply:
       timeout: ${KAFKA_PAY_WALLET_REPLY_TIMEOUT:15s}
@@ -36,6 +37,7 @@ app:
     consumer:
       pay-wallet-group-id: ${KAFKA_PAY_WALLET_GROUP_ID:pay-wallet-consumer}
       debit-card-group-id: ${KAFKA_DEBIT_CARD_GROUP_ID:debit-card-consumer}
+      movement-debit-card-group-id: ${KAFKA_MOVEMENT_DEBIT_CARD_GROUP_ID:movement-debit-card-consumer}
 
 springdoc:
  api-docs:

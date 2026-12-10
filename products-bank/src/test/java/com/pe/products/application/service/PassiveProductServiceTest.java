@@ -1,0 +1,35 @@
+package com.pe.products.application.service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+
+import com.pe.products.domain.model.PassiveProduct;
+import com.pe.products.domain.port.in.CreditCardUseCase;
+import com.pe.products.domain.port.out.ClientBankOutPort;
+import com.pe.products.domain.port.out.PassiveProductRepositoryOutPort;
+
+import reactor.core.publisher.Mono;
+
+class PassiveProductServiceTest {
+
+	@Test
+	void findByNumberDebitCardDelegatesToRepositoryOutputPort() {
+		PassiveProductRepositoryOutPort repositoryOutPort = mock(PassiveProductRepositoryOutPort.class);
+		PassiveProductService service = new PassiveProductService(
+				repositoryOutPort, mock(ClientBankOutPort.class), mock(CreditCardUseCase.class));
+		PassiveProduct product = PassiveProduct.builder()
+				.numberDebitCard("1234567890123456")
+				.accountNumber("123456")
+				.build();
+		when(repositoryOutPort.findByNumberDebitCard("1234567890123456")).thenReturn(Mono.just(product));
+
+		PassiveProduct result = service.findByNumberDebitCard("1234567890123456").block();
+
+		assertEquals(product, result);
+		verify(repositoryOutPort).findByNumberDebitCard("1234567890123456");
+	}
+}

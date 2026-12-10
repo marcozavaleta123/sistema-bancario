@@ -36,6 +36,12 @@ public class PassiveProductRepositoryAdapter implements PassiveProductRepository
 	}
 
 	@Override
+	public Mono<PassiveProduct> findByNumberDebitCard(String numberDebitCard) {
+		return passiveProductRepository.findByNumberDebitCard(numberDebitCard)
+				.map(PassiveProductMapper::documentToPassive);
+	}
+
+	@Override
 	public Mono<PassiveProduct> findByAccountNumberAndNumberDocumentClient(
 			String accountNumber, String numberDocumentClient) {
 		return passiveProductRepository.findByAccountNumberAndNumberDocumentClient(accountNumber, numberDocumentClient)

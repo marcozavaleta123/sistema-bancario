@@ -222,6 +222,44 @@ paths:
               schema:
                $ref: "#/components/schemas/MessageResponse"
 
+  /debit-cards/movements:
+    post:
+      tags:
+        - Debit Cards
+      summary: Publicar un movimiento de tarjeta de débito
+      operationId: createDebitCardMovement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MovementDebitCardRequest"
+      responses:
+        "201":
+          description: Movimiento registrado en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "500":
+          description: No se pudo registrar el movimiento en la base de datos
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "503":
+          description: No fue posible comunicarse con Kafka
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+        "504":
+          description: No se recibió confirmación del registro dentro del tiempo esperado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
   /credit-cards/consumers:
     post:
       tags:
@@ -471,6 +509,20 @@ components:
         numberDocumentClient:
           type: string
         accountNumber:
+          type: string
+
+    MovementDebitCardRequest:
+      type: object
+      required:
+        - numberDebitCard
+        - amount
+        - description
+      properties:
+        numberDebitCard:
+          type: string
+        amount:
+          type: number
+        description:
           type: string
 
     ConsumeCreditCardRequest:

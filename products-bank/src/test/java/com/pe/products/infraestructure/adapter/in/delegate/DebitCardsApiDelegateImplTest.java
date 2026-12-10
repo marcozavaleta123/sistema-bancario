@@ -12,9 +12,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ServerWebExchange;
 
 import com.pe.products.api.dto.DebitCardRequest;
+import com.pe.products.api.dto.MovementDebitCardRequest;
 import com.pe.products.domain.model.DebitCard;
 import com.pe.products.domain.model.DebitCardRegistrationResult;
+import com.pe.products.domain.model.MovementDebitCard;
+import com.pe.products.domain.model.MovementDebitCardResult;
 import com.pe.products.domain.port.in.DebitCardUseCase;
+import com.pe.products.domain.port.in.MovementDebitCardUseCase;
 
 import reactor.core.publisher.Mono;
 
@@ -23,7 +27,8 @@ class DebitCardsApiDelegateImplTest {
 	@Test
 	void createDebitCardMapsRequestAndReturnsCreatedAfterReply() {
 		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase);
+		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
+		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
 		DebitCardRequest request = new DebitCardRequest("123", "123456");
 		when(useCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
@@ -42,7 +47,8 @@ class DebitCardsApiDelegateImplTest {
 	@Test
 	void createDebitCardReturnsNotFoundWhenAccountDoesNotExist() {
 		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase);
+		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
+		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
 		when(useCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
 						DebitCardRegistrationResult.Status.ACCOUNT_NOT_FOUND, "Cuenta no encontrada")));
@@ -56,7 +62,8 @@ class DebitCardsApiDelegateImplTest {
 	@Test
 	void createDebitCardReturnsConflictWhenAccountAlreadyHasOne() {
 		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase);
+		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
+		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
 		when(useCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
 						DebitCardRegistrationResult.Status.ALREADY_EXISTS,
@@ -66,5 +73,28 @@ class DebitCardsApiDelegateImplTest {
 				Mono.just(new DebitCardRequest("123", "123456")), mock(ServerWebExchange.class)).block();
 
 		assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+	}
+
+	@Test
+	void createDebitCardMovementPublishesTheRequestAndReturnsAccepted() {
+		DebitCardUseCase debitCardUseCase = mock(DebitCardUseCase.class);
+		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
+		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(debitCardUseCase, movementUseCase);
+		MovementDebitCardRequest request = new MovementDebitCardRequest("123", new java.math.BigDecimal("10"), "abc");
+		when(movementUseCase.publish(any(MovementDebitCard.class)))
+				.thenReturn(Mono.just(new MovementDebitCardResult(
+						MovementDebitCardResult.Status.SAVED, "Movimiento guardado")));
+
+		var response = delegate.createDebitCardMovement(
+				Mono.just(request), mock(ServerWebExchange.class)).block();
+
+		ArgumentCaptor<MovementDebitCard> captor = ArgumentCaptor.forClass(MovementDebitCard.class);
+		verify(movementUseCase).publish(captor.capture());
+		assertEquals("123", captor.getValue().getNumberDebitCard());
+		assertEquals(new java.math.BigDecimal("10"), captor.getValue().getAmount());
+		assertEquals("abc", captor.getValue().getDescription());
+		assertEquals("R", captor.getValue().getTypeMovement());
+		assertEquals(HttpStatus.CREATED, response.getStatusCode());
+		assertEquals("Movimiento guardado", response.getBody().getMessage());
 	}
 }

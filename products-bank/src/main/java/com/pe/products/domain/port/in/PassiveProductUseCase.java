@@ -12,6 +12,8 @@ public interface PassiveProductUseCase {
 	
 	Mono<PassiveProduct> findByAccountNumber(String accountNumber);
 
+	Mono<PassiveProduct> findByNumberDebitCard(String numberDebitCard);
+
 	Mono<Long> updateBalanceByAccountNumber(String accountNumber, BigDecimal balance);
 
 }

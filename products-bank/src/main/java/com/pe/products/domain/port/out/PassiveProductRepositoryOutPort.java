@@ -14,6 +14,8 @@ public interface PassiveProductRepositoryOutPort {
 	
 	Mono<PassiveProduct> findByAccountNumber(String accountNumber);
 
+	Mono<PassiveProduct> findByNumberDebitCard(String numberDebitCard);
+
 	Mono<PassiveProduct> findByAccountNumberAndNumberDocumentClient(String accountNumber, String numberDocumentClient);
 
 	Mono<Long> updateBalanceByAccountNumber(String accountNumber, BigDecimal balance);
