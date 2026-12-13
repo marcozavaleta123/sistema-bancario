@@ -5,6 +5,24 @@ spring:
   application:
     name: products-bank
 
+eureka:
+  instance:
+    instance-id: products-bank
+    status-page-url: http://localhost:8081/actuator/info
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+
 ---
 spring:
   config:
