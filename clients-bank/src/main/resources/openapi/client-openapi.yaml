@@ -71,46 +71,6 @@ paths:
         '404':
           description: Cliente no encontrado
 
-    put:
-      tags:
-        - Clients
-      summary: Actualizar cliente
-      operationId: updateClient
-      parameters:
-        - name: numberDocument
-          in: path
-          required: true
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/ClientRequest'
-      responses:
-        '200':
-          description: Cliente actualizado
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ClientResponse'
-
-    delete:
-      tags:
-        - Clients
-      summary: Eliminar cliente
-      operationId: deleteClient
-      parameters:
-        - name: numberDocument
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '204':
-          description: Cliente eliminado
-
 components:
   schemas:
     ClientResponse:

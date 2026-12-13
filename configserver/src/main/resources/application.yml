@@ -7,4 +7,6 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/marcozavaleta123/config
+          uri: https://github.com/marcozavaleta123/sistema-bancario.git
+          default-label: main
+          search-paths: config

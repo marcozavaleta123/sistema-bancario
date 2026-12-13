@@ -3,10 +3,6 @@ server:
 
 spring:
   application:
-    name: products
-  cloud:
-    config:
-      uri: http://localhost:8888
-  profiles:
-    active: products
-  
+    name: products-bank
+  config:
+    import: "configserver:http://localhost:8888"
