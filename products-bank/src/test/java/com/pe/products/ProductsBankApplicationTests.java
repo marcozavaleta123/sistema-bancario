@@ -1,13 +1,18 @@
 package com.pe.products;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(properties = "spring.kafka.listener.auto-startup=false")
+@ActiveProfiles("test")
+@SpringBootTest(properties = {
+    "spring.cloud.config.enabled=false",
+    "spring.kafka.listener.auto-startup=false"
+})
 class ProductsBankApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+  @Test
+  void contextLoads() {
+  }
 
 }

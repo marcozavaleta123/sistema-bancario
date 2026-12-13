@@ -1,0 +1,22 @@
+spring:
+  kafka:
+    template:
+      default-topic: topic-wallet
+    consumer:
+      group-id: wallet-consumer
+
+app:
+  kafka:
+    topics:
+      pay-wallet: topic-pay-wallet
+      debit-card: topic-debit-card
+      movement-debit-card: topic-movement-debit-card
+      response: topic-response
+    consumer:
+      pay-wallet-group-id: pay-wallet-consumer
+      debit-card-group-id: debit-card-consumer
+      movement-debit-card-group-id: movement-debit-card-consumer
+
+external:
+  api:
+    client-bank: http://localhost:8080/clients/

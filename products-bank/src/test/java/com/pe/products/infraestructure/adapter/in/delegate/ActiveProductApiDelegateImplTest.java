@@ -44,7 +44,7 @@ class ActiveProductApiDelegateImplTest {
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		assertEquals("123", responseProduct.getNumberDocumentClient());
 		assertEquals("credit-1", responseProduct.getCodeCredit());
-		assertEquals("P", responseProduct.getCreditType());
+		assertEquals("PERSONAL", responseProduct.getCreditType());
 		assertEquals(new BigDecimal("100"), responseProduct.getAmountCredits());
 		assertEquals(new BigDecimal("25"), responseProduct.getAmountPaid());
 		assertEquals(dateEnd, responseProduct.getDateEnd());

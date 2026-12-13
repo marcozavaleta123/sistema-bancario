@@ -4,5 +4,10 @@ server:
 spring:
   application:
     name: products-bank
+
+---
+spring:
   config:
+    activate:
+      on-profile: "!test"
     import: "configserver:http://localhost:8888"

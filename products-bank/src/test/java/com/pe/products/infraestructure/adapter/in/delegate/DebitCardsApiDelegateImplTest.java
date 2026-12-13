@@ -96,7 +96,7 @@ class DebitCardsApiDelegateImplTest {
 		assertEquals("123", captor.getValue().getNumberDebitCard());
 		assertEquals(new java.math.BigDecimal("10"), captor.getValue().getAmount());
 		assertEquals("abc", captor.getValue().getDescription());
-		assertEquals("R", captor.getValue().getTypeMovement());
+		assertEquals("PAGO", captor.getValue().getTypeMovement());
 		assertEquals(HttpStatus.CREATED, response.getStatusCode());
 		assertEquals("Movimiento guardado", response.getBody().getMessage());
 	}

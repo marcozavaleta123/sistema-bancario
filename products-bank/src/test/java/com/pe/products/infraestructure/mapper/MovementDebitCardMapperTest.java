@@ -16,7 +16,7 @@ class MovementDebitCardMapperTest {
 				new MovementDebitCardRequest("123", new BigDecimal("10"), "abc"));
 
 		assertEquals("123", movement.getNumberDebitCard());
-		assertEquals("R", movement.getTypeMovement());
+		assertEquals("PAGO", movement.getTypeMovement());
 		assertEquals(new BigDecimal("10"), movement.getAmount());
 		assertEquals("abc", movement.getDescription());
 	}

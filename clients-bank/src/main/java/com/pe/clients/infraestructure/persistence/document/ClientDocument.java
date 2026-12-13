@@ -1,13 +1,11 @@
 package com.pe.clients.infraestructure.persistence.document;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-
 import com.pe.clients.domain.enums.TypeClientEnum;
-
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 @Getter
 @Setter
@@ -17,7 +15,7 @@ public class ClientDocument {
 
   @Id
   private String id;
-  
+
   private TypeClientEnum typeClient;
   private String numberDocument;
   private String name;
@@ -25,4 +23,3 @@ public class ClientDocument {
   private String phone;
 
 }
-

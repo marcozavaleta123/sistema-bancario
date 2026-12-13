@@ -92,7 +92,8 @@ public class PassiveProductService implements PassiveProductUseCase {
 
 	@Override
 	public Flux<PassiveProduct> findByNumberDocumentClient(String numberDocumentClient) {
-		return passiveProductRepositoryOutPort.findByNumberDocumentClient(numberDocumentClient);
+		return clientBankOutPort.findByNumberDocument(numberDocumentClient)
+				.thenMany(passiveProductRepositoryOutPort.findByNumberDocumentClient(numberDocumentClient));
 	}
 
 	@Override
