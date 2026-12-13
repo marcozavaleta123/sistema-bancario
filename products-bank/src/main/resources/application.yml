@@ -4,49 +4,9 @@ server:
 spring:
   application:
     name: products
-  mongodb:
-    uri: mongodb://localhost:27017/bank
-  kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    consumer:
-      group-id: wallet-consumer
-      key-deserializer: org.apache.kafka.common.serialization.LongDeserializer
-      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.LongSerializer
-      value-serializer: org.apache.kafka.common.serialization.StringSerializer
-      acks: all
-      retries: 3
-      properties:
-        "[request.timeout.ms]": 15000
-        "[retry.backoff.ms]": 1000
-        "[compression.type]": snappy
-    template:
-      default-topic: ${KAFKA_WALLET_TOPIC:topic-wallet}
-
-app:
-  kafka:
-    topics:
-      pay-wallet: ${KAFKA_PAY_WALLET_TOPIC:topic-pay-wallet}
-      debit-card: ${KAFKA_DEBIT_CARD_TOPIC:topic-debit-card}
-      movement-debit-card: ${KAFKA_MOVEMENT_DEBIT_CARD_TOPIC:topic-movement-debit-card}
-      response: ${KAFKA_RESPONSE_TOPIC:${KAFKA_WALLET_RESPONSE_TOPIC:${KAFKA_PAY_WALLET_RESPONSE_TOPIC:topic-response}}}
-    request-reply:
-      timeout: ${KAFKA_PAY_WALLET_REPLY_TIMEOUT:15s}
-      assignment-timeout: ${KAFKA_PAY_WALLET_REPLY_ASSIGNMENT_TIMEOUT:15s}
-    consumer:
-      pay-wallet-group-id: ${KAFKA_PAY_WALLET_GROUP_ID:pay-wallet-consumer}
-      debit-card-group-id: ${KAFKA_DEBIT_CARD_GROUP_ID:debit-card-consumer}
-      movement-debit-card-group-id: ${KAFKA_MOVEMENT_DEBIT_CARD_GROUP_ID:movement-debit-card-consumer}
-
-springdoc:
- api-docs:
-   enabled: true
-   path: /v3/api-docs
- swagger-ui:
-   enabled: true
-   path: /swagger-ui.html
-
-external:
- api:
-  client-bank: http://localhost:8080/clients/
+  cloud:
+    config:
+      uri: http://localhost:8888
+  profiles:
+    active: products
+  

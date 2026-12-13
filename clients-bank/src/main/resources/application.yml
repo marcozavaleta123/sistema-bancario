@@ -1,8 +1,11 @@
 spring:
   application:
     name: clients
-  mongodb:
-    uri: mongodb://localhost:27017/bank
+  cloud:
+    config:
+      uri: http://localhost:8888
+  profiles:
+    active: clients
 
 springdoc:
  api-docs:
