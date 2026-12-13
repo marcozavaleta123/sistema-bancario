@@ -45,3 +45,24 @@ springdoc:
 external:
  api:
   client-bank: http://localhost:8080/clients/
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      clientBank:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 2s
+        slow-call-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+        ignore-exceptions:
+          - com.pe.products.infraestructure.adapter.out.external.bank.ClientBankNotFoundException
+  timelimiter:
+    instances:
+      clientBank:
+        timeout-duration: 2s
+        cancel-running-future: true
