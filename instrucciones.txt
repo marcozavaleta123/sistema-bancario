@@ -1,0 +1,4 @@
+> curl.exe -X POST "http://localhost:8090/api/security/oauth/token" `
+>>   -u "frontendapp:12345" `
+>>   -H "Content-Type: application/x-www-form-urlencoded" `
+>>   -d "grant_type=password&username=admin&password=abc&scope=read"

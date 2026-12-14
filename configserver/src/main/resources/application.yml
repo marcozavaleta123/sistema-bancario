@@ -10,3 +10,4 @@ spring:
           uri: https://github.com/marcozavaleta123/sistema-bancario.git
           default-label: main
           search-paths: config
+ 

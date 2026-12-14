@@ -1,0 +1,68 @@
+server:
+  port: 8090
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: config-security
+  config:
+    import: optional:configserver:http://localhost:8888
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 3000
+        response-timeout: 10s
+      server:
+        webflux:
+          routes:
+            - id: oauth
+              uri: lb://security-oauth
+              predicates:
+                - Path=/api/security/**
+              filters:
+                - StripPrefix=2
+                - RemoveRequestHeader=Cookie
+                - RemoveResponseHeader=Set-Cookie
+                - CircuitBreaker=securityOauth
+            - id: client
+              uri: lb://clients-bank
+              predicates:
+                - Path=/api/client/**
+              filters:
+                - StripPrefix=2
+                - CircuitBreaker=clientBank
+            - id: product
+              uri: lb://product-bank
+              predicates:
+                - Path=/api/product/**
+              filters:
+                - StripPrefix=2
+                - CircuitBreaker=productBank
+eureka:
+  instance:
+    instance-id: api-gateway
+    status-page-url: http://localhost:8090/actuator/info
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+oauth:
+  jwt:
+    key: ${OAUTH_JWT_KEY:local-oauth-signing-key-32-bytes-min}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+resilience4j:
+  timelimiter:
+    instances:
+      securityOauth:
+        timeoutDuration: 20s
+      medicalCenter:
+        timeoutDuration: 20s
+      postulantCenter:
+        timeoutDuration: 20s

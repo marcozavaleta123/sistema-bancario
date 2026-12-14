@@ -87,7 +87,7 @@ class ClientsApiDelegateImplTest {
         .numberDocument("12345678")
         .build();
     when(clientService.create(any(Client.class)))
-        .thenReturn(Mono.error(new AppException("duplicado")));
+        .thenReturn(Mono.error(new AppException("cliente ya registrado")));
 
     StepVerifier.create(clientsApiDelegate.createClient(Mono.just(request), null))
         .expectError(AppException.class)
