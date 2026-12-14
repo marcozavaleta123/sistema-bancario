@@ -1,15 +1,22 @@
 package com.pe.products.infraestructure.adapter.in.delegate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ServerWebExchange;
 
@@ -24,107 +31,140 @@ import com.pe.products.domain.port.in.MovementDebitCardUseCase;
 
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
+import reactor.test.StepVerifier;
 
+@ExtendWith(MockitoExtension.class)
 class DebitCardsApiDelegateImplTest {
+
+	@Mock
+	private DebitCardUseCase debitCardUseCase;
+
+	@Mock
+	private MovementDebitCardUseCase movementDebitCardUseCase;
+
+	@Mock
+	private ServerWebExchange exchange;
+
+	@InjectMocks
+	private DebitCardsApiDelegateImpl delegate;
+
+	@Captor
+	private ArgumentCaptor<DebitCard> debitCardCaptor;
+
+	@Captor
+	private ArgumentCaptor<MovementDebitCard> movementCaptor;
 
 	@Test
 	void createDebitCardMapsRequestAndReturnsCreatedAfterReply() {
-		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
+		// Given
 		DebitCardRequest request = new DebitCardRequest("123", "123456");
-		when(useCase.register(any(DebitCard.class)))
+		when(debitCardUseCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
 						DebitCardRegistrationResult.Status.REGISTERED, "Registrada")));
 
-		var response = delegate.createDebitCard(Mono.just(request), mock(ServerWebExchange.class)).block();
+		// When & Then
+		StepVerifier.create(delegate.createDebitCard(Mono.just(request), exchange))
+				.assertNext(response -> {
+					assertEquals(HttpStatus.CREATED, response.getStatusCode());
+					assertNotNull(response.getBody());
+					assertEquals("Registrada", response.getBody().getMessage());
+				})
+				.verifyComplete();
 
-		ArgumentCaptor<DebitCard> captor = ArgumentCaptor.forClass(DebitCard.class);
-		verify(useCase).register(captor.capture());
-		assertEquals("123", captor.getValue().getNumberDocumentClient());
-		assertEquals("123456", captor.getValue().getAccountNumber());
-		assertEquals(HttpStatus.CREATED, response.getStatusCode());
-		assertEquals("Registrada", response.getBody().getMessage());
+		verify(debitCardUseCase).register(debitCardCaptor.capture());
+		assertEquals("123", debitCardCaptor.getValue().getNumberDocumentClient());
+		assertEquals("123456", debitCardCaptor.getValue().getAccountNumber());
+		verifyNoInteractions(movementDebitCardUseCase);
 	}
 
 	@Test
 	void createDebitCardReturnsNotFoundWhenAccountDoesNotExist() {
-		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
-		when(useCase.register(any(DebitCard.class)))
+		// Given
+		when(debitCardUseCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
 						DebitCardRegistrationResult.Status.ACCOUNT_NOT_FOUND, "Cuenta no encontrada")));
 
-		var response = delegate.createDebitCard(
-				Mono.just(new DebitCardRequest("123", "123456")), mock(ServerWebExchange.class)).block();
+		// When & Then
+		StepVerifier.create(delegate.createDebitCard(Mono.just(new DebitCardRequest("123", "123456")), exchange))
+				.assertNext(response -> assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode()))
+				.verifyComplete();
 
-		assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+		verifyNoInteractions(movementDebitCardUseCase);
 	}
 
 	@Test
 	void createDebitCardReturnsConflictWhenAccountAlreadyHasOne() {
-		DebitCardUseCase useCase = mock(DebitCardUseCase.class);
-		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(useCase, movementUseCase);
-		when(useCase.register(any(DebitCard.class)))
+		// Given
+		when(debitCardUseCase.register(any(DebitCard.class)))
 				.thenReturn(Mono.just(new DebitCardRegistrationResult(
 						DebitCardRegistrationResult.Status.ALREADY_EXISTS,
 						"La cuenta ya tiene una tarjeta de débito asociada")));
 
-		var response = delegate.createDebitCard(
-				Mono.just(new DebitCardRequest("123", "123456")), mock(ServerWebExchange.class)).block();
+		// When & Then
+		StepVerifier.create(delegate.createDebitCard(Mono.just(new DebitCardRequest("123", "123456")), exchange))
+				.assertNext(response -> assertEquals(HttpStatus.CONFLICT, response.getStatusCode()))
+				.verifyComplete();
 
-		assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+		verifyNoInteractions(movementDebitCardUseCase);
 	}
 
 	@Test
-	void createDebitCardMovementPublishesTheRequestAndReturnsAccepted() {
-		DebitCardUseCase debitCardUseCase = mock(DebitCardUseCase.class);
-		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(debitCardUseCase, movementUseCase);
-		MovementDebitCardRequest request = new MovementDebitCardRequest("123", new java.math.BigDecimal("10"), "abc");
-		when(movementUseCase.publish(any(MovementDebitCard.class)))
+	void createDebitCardMovementPublishesTheRequestAndReturnsCreated() {
+		// Given
+		MovementDebitCardRequest request = new MovementDebitCardRequest("123", new BigDecimal("10"), "abc");
+		when(movementDebitCardUseCase.publish(any(MovementDebitCard.class)))
 				.thenReturn(Mono.just(new MovementDebitCardResult(
 						MovementDebitCardResult.Status.SAVED, "Movimiento guardado")));
 
-		var response = delegate.createDebitCardMovement(
-				Mono.just(request), mock(ServerWebExchange.class)).block();
+		// When & Then
+		StepVerifier.create(delegate.createDebitCardMovement(Mono.just(request), exchange))
+				.assertNext(response -> {
+					assertEquals(HttpStatus.CREATED, response.getStatusCode());
+					assertNotNull(response.getBody());
+					assertEquals("Movimiento guardado", response.getBody().getMessage());
+				})
+				.verifyComplete();
 
-		ArgumentCaptor<MovementDebitCard> captor = ArgumentCaptor.forClass(MovementDebitCard.class);
-		verify(movementUseCase).publish(captor.capture());
-		assertEquals("123", captor.getValue().getNumberDebitCard());
-		assertEquals(new java.math.BigDecimal("10"), captor.getValue().getAmount());
-		assertEquals("abc", captor.getValue().getDescription());
-		assertEquals("PAGO", captor.getValue().getTypeMovement());
-		assertEquals(HttpStatus.CREATED, response.getStatusCode());
-		assertEquals("Movimiento guardado", response.getBody().getMessage());
+		verify(movementDebitCardUseCase).publish(movementCaptor.capture());
+		assertEquals("123", movementCaptor.getValue().getNumberDebitCard());
+		assertEquals(new BigDecimal("10"), movementCaptor.getValue().getAmount());
+		assertEquals("abc", movementCaptor.getValue().getDescription());
+		assertEquals("PAGO", movementCaptor.getValue().getTypeMovement());
+		verifyNoInteractions(debitCardUseCase);
 	}
 
 	@Test
 	void getLastTenDebitCardMovementsMapsTheFilteredHistory() {
-		DebitCardUseCase debitCardUseCase = mock(DebitCardUseCase.class);
-		MovementDebitCardUseCase movementUseCase = mock(MovementDebitCardUseCase.class);
-		DebitCardsApiDelegateImpl delegate = new DebitCardsApiDelegateImpl(debitCardUseCase, movementUseCase);
+		// Given
 		LocalDateTime movementDate = LocalDateTime.of(2025, 1, 2, 3, 4);
 		MovementDebitCard movement = MovementDebitCard.builder()
 				.numberDebitCard("123")
 				.typeMovement("PAGO")
-				.amount(new java.math.BigDecimal("10"))
+				.amount(new BigDecimal("10"))
 				.description("purchase")
 				.movementDate(movementDate)
 				.build();
-		when(movementUseCase.findLastTenByNumberDebitCard("123")).thenReturn(Flux.just(movement));
+		when(movementDebitCardUseCase.findLastTenByNumberDebitCard("123")).thenReturn(Flux.just(movement));
 
-		var response = delegate.getLastTenDebitCardMovements("123", mock(ServerWebExchange.class)).block();
-		var item = response.getBody().blockFirst();
+		// When & Then
+		StepVerifier.create(delegate.getLastTenDebitCardMovements("123", exchange))
+				.assertNext(response -> {
+					assertEquals(HttpStatus.OK, response.getStatusCode());
+					assertNotNull(response.getBody());
 
-		verify(movementUseCase).findLastTenByNumberDebitCard("123");
-		assertEquals(HttpStatus.OK, response.getStatusCode());
-		assertEquals("123", item.getNumberDebitCard());
-		assertEquals("PAGO", item.getTypeMovement());
-		assertEquals(new java.math.BigDecimal("10"), item.getAmount());
-		assertEquals("purchase", item.getDescription());
-		assertEquals(movementDate, item.getMovementDate());
+					StepVerifier.create(response.getBody())
+							.assertNext(item -> {
+								assertEquals("123", item.getNumberDebitCard());
+								assertEquals("PAGO", item.getTypeMovement());
+								assertEquals(new BigDecimal("10"), item.getAmount());
+								assertEquals("purchase", item.getDescription());
+								assertEquals(movementDate, item.getMovementDate());
+							})
+							.verifyComplete();
+				})
+				.verifyComplete();
+
+		verify(movementDebitCardUseCase).findLastTenByNumberDebitCard("123");
+		verifyNoInteractions(debitCardUseCase);
 	}
 }
