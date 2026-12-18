@@ -43,10 +43,10 @@ public class MovementDebitCardKafkaConsumerAdapter {
 					"El movimiento de la tarjeta de débito se registró correctamente");
 		} catch (Exception exception) {
 			Throwable cause = reactor.core.Exceptions.unwrap(exception);
-			LOGGER.error("Failed to persist debit card movement ({})", cause.getClass().getSimpleName());
+			LOGGER.error("Failed to persist debit card movement ({})", exception.getMessage());
 			reply = new MovementDebitCardKafkaReply(
 					MovementDebitCardResult.Status.PROCESSING_ERROR,
-					"No se pudo registrar el movimiento de la tarjeta de débito");
+					"Error : " + exception.getMessage());
 		}
 		return objectMapper.writeValueAsString(reply);
 	}

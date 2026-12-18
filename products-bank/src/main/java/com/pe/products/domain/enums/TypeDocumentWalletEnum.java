@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor(access = AccessLevel.PACKAGE)
 public enum TypeDocumentWalletEnum {
 
-	DNI("DNI"), CEX("CEX"), P("PASAPORTE");
+	D("DNI"), C("CEX"), P("PASAPORTE");
 
 	private final String value;
 

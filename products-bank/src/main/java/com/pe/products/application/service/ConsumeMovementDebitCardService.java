@@ -28,7 +28,7 @@ public class ConsumeMovementDebitCardService implements ConsumeMovementDebitCard
 				.flatMap(m -> {
 					BigDecimal balance = m.getBalance().subtract(movement.getAmount());
 					if(balance.compareTo(BigDecimal.ZERO) < 0) {
-						Mono.error(new AppException("No cuentas con saldo suficiente para realizar esta operación"));
+						return Mono.error(new AppException("No cuentas con saldo suficiente para realizar esta operación"));
 					}
 					m.setBalance(balance);
 					return passiveProductUseCase.updateBalanceByAccountNumber(m.getAccountNumber(), balance)

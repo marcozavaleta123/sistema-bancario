@@ -1,0 +1,874 @@
+{
+	"info": {
+		"_postman_id": "11c4e898-470c-461d-858a-dddb05aef2d1",
+		"name": "Sistema Bancario",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1.- Generacion del token",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": {
+						"username": "frontendapp",
+						"password": "12345"
+					}
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "admin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "abc",
+							"type": "text"
+						},
+						{
+							"key": "scope",
+							"value": "read",
+							"type": "text"
+						}
+					]
+				},
+				"url": "http://localhost:8090/api/security/oauth/token"
+			},
+			"response": []
+		},
+		{
+			"name": "2.- Registro de Clientes",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"typeClient\": \"P\",\n  \"numberDocument\": \"12345111\",\n  \"name\": \"Jose Robles\",\n  \"email\": \"pyme@mail.com\",\n  \"phone\": \"999888777\"\n}"
+				},
+				"url": "http://localhost:8090/api/client/clients"
+			},
+			"response": []
+		},
+		{
+			"name": "3.- Obtener un cliente x NumberDocument",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQzMDM5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTQ2NjM5LCJpYXQiOjE3OTc1NDMwMzksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNjEwNzFlOTktNzM0ZC00MDgwLTgyMDktZGFlM2ZjYjE2Njg3In0.P2V-gnu6DlZqtU4LELQrDsd1vMkBBURPgaUFWZZW5Kk",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"typeClient\": \"string\",\n  \"numberDocument\": \"string\",\n  \"name\": \"string\",\n  \"email\": \"user@example.com\",\n  \"phone\": \"string\"\n}"
+				},
+				"url": "http://localhost:8090/api/client/clients/12345678"
+			},
+			"response": []
+		},
+		{
+			"name": "4.- Obtener todos los clientes",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQzMDM5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTQ2NjM5LCJpYXQiOjE3OTc1NDMwMzksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNjEwNzFlOTktNzM0ZC00MDgwLTgyMDktZGFlM2ZjYjE2Njg3In0.P2V-gnu6DlZqtU4LELQrDsd1vMkBBURPgaUFWZZW5Kk",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"typeClient\": \"string\",\n  \"numberDocument\": \"string\",\n  \"name\": \"string\",\n  \"email\": \"user@example.com\",\n  \"phone\": \"string\"\n}"
+				},
+				"url": "http://localhost:8090/api/client/clients"
+			},
+			"response": []
+		},
+		{
+			"name": "5.- Pasive Product - registro de cuenta de ahorro",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"A\",\n  \"numberDocumentClient\": \"12345678\",\n  \"maintenanceFee\": 0,\n  \"maximumMonthlyMovements\": 100,\n  \"minimumAmount\": 0,\n  \"maxCommissionFreeTransactions\": 3,\n  \"comissionTransactions\": 0.1\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products"
+			},
+			"response": []
+		},
+		{
+			"name": "6.- Pasive Product - registro de cuenta corriente",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"C\",\n  \"numberDocumentClient\": \"12345678\",\n  \"maintenanceFee\": 0,\n  \"maximumMonthlyMovements\": -1,\n  \"minimumAmount\": 100,\n  \"maxCommissionFreeTransactions\": 1,\n  \"comissionTransactions\": 0.1\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products"
+			},
+			"response": []
+		},
+		{
+			"name": "7.- Pasive Product - registro de cuenta a plazo fijo",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"P\",\n  \"numberDocumentClient\": \"12345678\",\n  \"maintenanceFee\": 0,\n  \"maximumMonthlyMovements\": 1,\n  \"minimumAmount\": 100,\n  \"maxCommissionFreeTransactions\": 1,\n  \"comissionTransactions\": 0.1\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products"
+			},
+			"response": []
+		},
+		{
+			"name": "8.- Pasive Product - registro de cuenta empresarial",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"C\",\n  \"numberDocumentClient\": \"12345679\",\n  \"maintenanceFee\": 0.2,\n  \"maximumMonthlyMovements\": 1,\n  \"minimumAmount\": 0,\n  \"maxCommissionFreeTransactions\": 1,\n \n  \"comissionTransactions\": 0.1,\n  \"holders\": [\n    {\n      \"numberDocument\": \"123456\",\n      \"name\": \"Luis Perez\"\n    },\n    {\n      \"numberDocument\": \"1233333\",\n      \"name\": \"Juan Carbajal\"\n    }\n  ],\n  \"signatories\": [\n    {\n      \"numberDocument\": \"111111111\",\n      \"name\": \"Mario Quezada\"\n    }\n  ]\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products"
+			},
+			"response": []
+		},
+		{
+			"name": "9.- Pasive Product - listar productos pasivos segun numberDocument",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"string\",\n  \"numberDocumentClient\": \"string\",\n  \"maintenanceFee\": 0,\n  \"maximumMonthlyMovements\": 0,\n  \"minimumAmount\": 0,\n  \"maxCommissionFreeTransactions\": 0,\n  \"numberTransactions\": 0,\n  \"comissionTransactions\": 0,\n  \"holders\": [\n    {\n      \"numberDocument\": \"string\",\n      \"name\": \"string\"\n    }\n  ],\n  \"signatories\": [\n    {\n      \"numberDocument\": \"string\",\n      \"name\": \"string\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/passive-products?numberDocumentClient=12345678",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"passive-products"
+					],
+					"query": [
+						{
+							"key": "numberDocumentClient",
+							"value": "12345678"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10.- Pasive Product - registrar movimientos : Depositos y Retiros",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTUxNDA5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTU1MDA5LCJpYXQiOjE3OTc1NTE0MDksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiYzMzZTA4MTAtNDJkOC00NGU3LWI3ZDUtMTIxMmJjYWY2NzI4In0.oqQOx3CcJDuT4ZJFZP55IrMcD0yjUF6LHViwPKHT9Bw",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountNumber\": \"1270408315920\",\n  \"typeMovement\": \"R\",\n  \"amount\": 20\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products/movements"
+			},
+			"response": []
+		},
+		{
+			"name": "11.- Pasive Product - listar movimientos de una cuenta bancaria",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTUxNDA5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTU1MDA5LCJpYXQiOjE3OTc1NTE0MDksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiYzMzZTA4MTAtNDJkOC00NGU3LWI3ZDUtMTIxMmJjYWY2NzI4In0.oqQOx3CcJDuT4ZJFZP55IrMcD0yjUF6LHViwPKHT9Bw",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountNumber\": \"1270408315920\",\n  \"typeMovement\": \"R\",\n  \"amount\": 20\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/passive-products/movements?accountNumber=1270408315920&startDate=2026-12-01T00:00:00&endDate=2026-12-31T00:00:00",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"passive-products",
+						"movements"
+					],
+					"query": [
+						{
+							"key": "accountNumber",
+							"value": "1270408315920"
+						},
+						{
+							"key": "startDate",
+							"value": "2026-12-01T00:00:00"
+						},
+						{
+							"key": "endDate",
+							"value": "2026-12-31T00:00:00"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "12.- Pasive Product - registrar transferencias bancariass",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountNumber1\": \"1270408315920\",\n  \"accountNumber2\": \"9257574479781\",\n  \"amount\": 5\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products/transfers"
+			},
+			"response": []
+		},
+		{
+			"name": "13.- Active Product - registrar creditos personal",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345678\",\n  \"amountCredits\": 1000,\n  \"dateEnd\": \"2026-12-31\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/active-products"
+			},
+			"response": []
+		},
+		{
+			"name": "14.- Active Product - registrar creditos empresarial",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345679\",\n  \"amountCredits\": 500,\n  \"dateEnd\": \"2026-12-31\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/active-products"
+			},
+			"response": []
+		},
+		{
+			"name": "15.- Active Product - listar creditos x numberDocument",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345678\",\n  \"amountCredits\": 1000,\n  \"dateEnd\": \"2026-12-31\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/active-products?numberDocumentClient=12345679",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"active-products"
+					],
+					"query": [
+						{
+							"key": "numberDocumentClient",
+							"value": "12345679"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "16.- Active Product - pagar creditos",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"codeCredit\": \"mqTN3\",\n  \"amountPaid\": 200\n}"
+				},
+				"url": "http://localhost:8090/api/product/active-products/payments"
+			},
+			"response": []
+		},
+		{
+			"name": "17.- Active Product - listar pagos de creditos x numberDocument",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345678\",\n  \"amountCredits\": 1000,\n  \"dateEnd\": \"2026-12-31\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/active-products/payments?numberDocumentClient=12345679",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"active-products",
+						"payments"
+					],
+					"query": [
+						{
+							"key": "numberDocumentClient",
+							"value": "12345679"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18.- Active Product - registrar tarjeta de credito",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345611\",\n  \"limitCreditCard\": 1000\n}"
+				},
+				"url": "http://localhost:8090/api/product/credit-cards"
+			},
+			"response": []
+		},
+		{
+			"name": "19.- Active Product - registrar consumo de tarjeta de credito",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberCreditCard\": \"1689274199467413\",\n  \"amount\": 890,\n  \"description\": \"compre un polo\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/credit-cards/consumers"
+			},
+			"response": []
+		},
+		{
+			"name": "20.- Active Product - listar consumos de tarjeta de credito",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345679\",\n  \"amountCredits\": 500,\n  \"dateEnd\": \"2026-12-31\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/credit-cards/consumers?numberCreditCard=1689274199467413",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"credit-cards",
+						"consumers"
+					],
+					"query": [
+						{
+							"key": "numberCreditCard",
+							"value": "1689274199467413"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "21.- Registro de Clientes VIP y PYME",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTU5ODk5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTYzNDk5LCJpYXQiOjE3OTc1NTk4OTksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiNmJkYTcxMzItNzhjYi00NjcxLTkwMWEtYTY2ZTg0ZTcyNDg4In0.is9OgGQnUZYi1Mrjc-Dg3hSev-ED6QKmjZf1f_TDNnU",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDocumentClient\": \"12345678\",\n  \"accountNumber\": \"9257574479781\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/debit-cards"
+			},
+			"response": []
+		},
+		{
+			"name": "22.- Registro de tarjeta de debito",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"accountType\": \"V\",\n  \"numberDocumentClient\": \"12345678\",\n  \"maintenanceFee\": 0,\n  \"maximumMonthlyMovements\": 100,\n  \"minimumAmount\": 0,\n  \"maxCommissionFreeTransactions\": 3,\n  \"comissionTransactions\": 0.1\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products"
+			},
+			"response": []
+		},
+		{
+			"name": "23.- Registro de movimientos de tarjeta de debito",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTY1NjkwLCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vaG9zdC5kb2NrZXIuaW50ZXJuYWw6NTE2NTEiLCJleHAiOjE3OTc1NjkyOTAsImlhdCI6MTc5NzU2NTY5MCwibm9tYnJlIjoiYWRtaW4iLCJqdGkiOiIyZjk4MmIyZi0xZjA4LTRhNWEtYTY2Yi0yNjg4YjdlZjdmNTgifQ._xvunBSZzStn-voQhn8X3L9BU-Bnxnb1BQafo03xTmg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDebitCard\": \"5849107227045222\",\n  \"amount\": 110,\n  \"description\": \"pague un menu\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/debit-cards/movements"
+			},
+			"response": []
+		},
+		{
+			"name": "24.- Listar movimientos de tarjeta de debito",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTY1NjkwLCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vaG9zdC5kb2NrZXIuaW50ZXJuYWw6NTE2NTEiLCJleHAiOjE3OTc1NjkyOTAsImlhdCI6MTc5NzU2NTY5MCwibm9tYnJlIjoiYWRtaW4iLCJqdGkiOiIyZjk4MmIyZi0xZjA4LTRhNWEtYTY2Yi0yNjg4YjdlZjdmNTgifQ._xvunBSZzStn-voQhn8X3L9BU-Bnxnb1BQafo03xTmg",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://localhost:8090/api/product/debit-cards/movements?numberDebitCard=5849107227045222",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8090",
+					"path": [
+						"api",
+						"product",
+						"debit-cards",
+						"movements"
+					],
+					"query": [
+						{
+							"key": "numberDebitCard",
+							"value": "5849107227045222"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "25.- Registrar mobil wallet yankii",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTY0NTMxLCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vaG9zdC5kb2NrZXIuaW50ZXJuYWw6NTE2NTEiLCJleHAiOjE3OTc1NjgxMzEsImlhdCI6MTc5NzU2NDUzMSwibm9tYnJlIjoiYWRtaW4iLCJqdGkiOiI2NzhmMThkOC01ZDljLTQ1ZTUtODlmYy1lNGQxYTdmMDM1MjUifQ._R7JGyNEf_8bbfwSU9I2dUQBPmbUF8UV1D4LcCfG89M",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"documentType\": \"P\",\n  \"numberDocument\": \"334567891\",\n  \"firstName\": \"Luis\",\n  \"lastName\": \"Perez\",\n  \"cellular\": \"951905564\",\n  \"imei\": \"12345555\",\n  \"email\": \"xyz@gmail.com\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/wallet-yanki"
+			},
+			"response": []
+		},
+		{
+			"name": "26.- Registrar pagos mobil wallet yanki",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJraWQiOiJvYXV0aC1zaWduaW5nLWtleSIsImFsZyI6IkhTMjU2In0.eyJzdWIiOiJhZG1pbiIsImF1ZCI6ImZyb250ZW5kYXBwIiwibmJmIjoxNzk3NTQ3NDg5LCJzY29wZSI6WyJyZWFkIl0sImFwZWxsaWRvIjoiYWRtaW4iLCJjb3JyZW8iOiJhZG1pbkBnbWFpbC5jb20iLCJpc3MiOiJodHRwOi8vTEFQVE9QLTdGS043TDg1OjU0MTE5IiwiZXhwIjoxNzk3NTUxMDg5LCJpYXQiOjE3OTc1NDc0ODksIm5vbWJyZSI6ImFkbWluIiwianRpIjoiY2MyOTI5ODItZmU0MS00ZGU1LTlhODYtMjdhODUxOTM5OTQ4In0.ZXUPTfBLcmjCs1PAMCkcctZh69PM9p6hlV6oAczKiAI",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"numberDebitCard\": \"string\",\n  \"amount\": 0,\n  \"description\": \"string\"\n}"
+				},
+				"url": "http://localhost:8090/api/product/passive-products/movements"
+			},
+			"response": []
+		}
+	]
+}

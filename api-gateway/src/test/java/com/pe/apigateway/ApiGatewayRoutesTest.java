@@ -59,7 +59,7 @@ class ApiGatewayRoutesTest {
 		assertPathAndPrefix(routesById.get("product"), "/api/product/**");
 		assertThat(routesById.get("oauth").getUri().toString()).isEqualTo("lb://security-oauth");
 		assertThat(routesById.get("client").getUri().toString()).isEqualTo("lb://clients-bank");
-		assertThat(routesById.get("product").getUri().toString()).isEqualTo("lb://product-bank");
+		assertThat(routesById.get("product").getUri().toString()).isEqualTo("lb://products-bank");
 
 		assertThat(routesById.get("oauth").getFilters())
 				.extracting("name")
